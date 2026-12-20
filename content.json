@@ -1,0 +1,72 @@
+{
+  "name": "Grant",
+  "year": 2026,
+  "subtitle": "Everything that made 2026",
+  "travel": {
+    "home": "Massachusetts",
+    "homeFolder": "Boston, Massachusetts",
+    "thisYear": ["Maine", "Maryland", "Massachusetts", "New Hampshire", "New York", "Oklahoma", "North Carolina", "Vermont", "Colorado", "California", "Arizona", "Illinois", "Michigan"],
+    "ever": ["Arizona", "Arkansas", "California", "Colorado", "Florida", "Hawaii", "Idaho", "Illinois", "Maine", "Maryland", "Massachusetts", "Michigan", "Missouri", "Nevada", "New Hampshire", "New Jersey", "New Mexico", "New York", "North Carolina", "Oklahoma", "Rhode Island", "South Carolina", "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "West Virginia", "Wyoming"],
+    "countries": ["Dominican Republic"],
+    "_note": "Trips come from the folders in 'Map Data', named 'Place, State' (or a country, or 'Washington DC'). Each folder's photos show for that state.",
+    "coverPhotos": {
+      "Dominican Republic": "Image.jpg",
+      "Santa Barbara, California": "Image.jpg",
+      "Ithaca, New York": "Image.jpg"
+    }
+  },
+  "music": {
+    "minutes": 45773,
+    "topPercent": 5,
+    "outplayed": "955 million",
+    "artists": ["Zach Bryan", "Wyatt Flores", "Gavin Adcock", "Ella Langley", "The Red Clay Strays"],
+    "songs": [["Choosin' Texas", "Ella Langley"], ["Take Me Back (Leave Me Texas)", "Cody Johnson"], ["American Girls", "Harry Styles"], ["The Hardest Part", "Olivia Dean"], ["Lips", "The Bends"]],
+    "genres": ["Alt Country", "Pop Rap", "Indie Rock", "Soft Pop", "Classic Rock"],
+    "screens": [["Top artists", "Spotify Data/Image (3).jpg"], ["Top songs", "Spotify Data/Image (2).jpg"], ["Top genres", "Spotify Data/Image (1).jpg"]]
+  },
+  "movies": {
+    "overviews": {
+      "A Knight of the Seven Kingdoms": "A century before the events of Game of Thrones, two unlikely heroes wandered Westeros: a young, naive but courageous knight, Ser Duncan the Tall, and his diminutive squire, Egg. Set in an age when the Targaryen line still holds the Iron Throne and the last dragon has not yet passed from living memory, great destinies, powerful foes, and dangerous exploits await these improbable and incomparable friends."
+    },
+    "honorable": ["The Perfect Neighbor", "Hoppers", "Avatar: The Way of Water", "Big River Man", "Vengeance"],
+    "top": ["You Can See Everything", "Obsession", "Upgrade", "Project Hail Mary", "One Battle After Another", "The Odyssey", "Weapons", "Listers", "Fright Night", "Train Dreams"],
+    "worst": "Enemy",
+    "topTv": ["A Knight of the Seven Kingdoms", "Widow's Bay", "It: Welcome to Derry", "Jury Duty", "Euphoria"],
+    "letterboxd": {
+      "The Perfect Neighbor": 3.7,
+      "Hoppers": 3.7,
+      "Avatar: The Way of Water": 3.6,
+      "Big River Man": 3.8,
+      "Train Dreams": 4.1,
+      "You Can See Everything": 4.6,
+      "Obsession": 4.0,
+      "Upgrade": 3.7,
+      "Project Hail Mary": 4.3,
+      "One Battle After Another": 4.1,
+      "The Odyssey": 4.3,
+      "Weapons": 3.6,
+      "Listers": 4.4,
+      "Fright Night": 3.6,
+      "Vengeance": 3.4,
+      "Enemy": 3.5
+    }
+  },
+  "books": {
+    "top": [["1", ["The Way of Kings", "Words of Radiance"]], ["2", "Educated"], ["3", "Project Hail Mary"]],
+    "goodreads": {
+      "The Way of Kings": 4.66,
+      "Words of Radiance": 4.76,
+      "Educated": 4.46,
+      "Project Hail Mary": 4.51
+    },
+    "descriptions": {
+      "The Stormlight Archive": "Brandon Sanderson's epic fantasy on Roshar, a world scoured by enormous storms, where the long-lost Knights Radiant are returning just as an ancient enemy does. It follows a surgeon's son turned slave soldier, a highprince haunted by visions, and a young scholar with a dangerous secret.",
+      "Educated": "Tara Westover's memoir of growing up in a survivalist family in the mountains of Idaho without ever going to school, and of teaching herself enough to get into college and, eventually, earn a PhD from Cambridge.",
+      "Project Hail Mary": "Ryland Grace wakes up alone on a spaceship millions of miles from home, with no memory of who he is or why he's there. Slowly he works out that he's humanity's last chance to stop the Sun from dimming and save the Earth."
+    }
+  },
+  "highlights": [
+    { "title": "Michigan basketball won the national championship", "photo": "Other Pictures/NCAA tournament_ Michigan muscles its way to 2nd national title.png" },
+    { "title": "The World Cup came to Boston", "photo": "Other Pictures/Image.jpg" }
+  ]
+}

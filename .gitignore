@@ -1,0 +1,7 @@
+# Map outlines downloaded by scripts/build.mjs (re-downloaded when missing).
+data/geo/
+node_modules/
+.DS_Store
+Thumbs.db
+# The raw Goodreads export stays local (the build reads it; the page uses only data/wrapped-data.js).
+Book Data/

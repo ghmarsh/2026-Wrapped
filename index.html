@@ -1,0 +1,802 @@
+<!doctype html>
+<!-- Copyright 2026 Grant. 2026 Wrapped. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Wrapped</title>
+<style id="app-style">
+:root {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface: #191919; --surface-2: #222222; --surface-3: #2c2c2c;
+  --text: #efefef; --text-2: #9c9c9c; --grid: #303030; --axis: #474747;
+  --border: rgba(255,255,255,.10);
+  --travel: #3ccf6e; --before: #f2c94c; --music: #1ed760; --movie: #e24d8b; --tv: #9887ef; --book: #f0a03c; --run: #fc5200; --hi: #338ced;
+  --accent: linear-gradient(100deg, #3ccf6e 0%, #338ced 35%, #e24d8b 70%, #fc5200 100%);
+  --radius: 14px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+html, body { margin: 0; background: var(--page); color: var(--text); }
+body { line-height: 1.4; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+img { display: block; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.muted { color: var(--text-2); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- top bar ---------- */
+.topbar { position: sticky; top: 0; z-index: 1000; background: rgba(11,11,11,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+.topbar .wrap { display: flex; align-items: center; gap: 16px; padding-top: 10px; padding-bottom: 10px; }
+.brand { font-weight: 800; letter-spacing: -.02em; font-size: 18px; background: var(--accent); -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap; text-decoration: none; }
+.nav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 5px 12px; font-size: 13px; text-decoration: none; white-space: nowrap; }
+.nav a:hover { background: var(--surface-2); }
+.nav a.on { background: var(--text); color: #0b0b0b; border-color: var(--text); }
+.export-btn { flex: none; border: 0; border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 13px; font-weight: 700; color: #0b0b0b; background: var(--accent); cursor: pointer; }
+.export-btn:disabled { opacity: .7; cursor: progress; }
+
+/* ---------- hero ---------- */
+.hero { position: relative; overflow: hidden; padding: 56px 0 0; }
+.hero::before { content: ""; position: absolute; inset: -40% -10% auto auto; width: 70%; height: 140%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(60,207,110,.16), transparent 70%), radial-gradient(closest-side at 70% 60%, rgba(226,77,139,.14), transparent 70%); }
+.hero h1 { font-size: clamp(44px, 8vw, 104px); line-height: .98; letter-spacing: -.045em; margin: 0 0 14px; font-weight: 850; position: relative; }
+.grad { background: var(--accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .sub { color: var(--text-2); font-size: 18px; margin: 0; position: relative; }
+.hero .wrap { position: relative; }
+/* A tilted, faded mix of trip photos, posters, covers and race photos behind the top right (nothing from the top lists). */
+.hero-collage { position: absolute; top: -70px; right: -40px; width: 60%; height: calc(100% + 70px); pointer-events: none; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 45%), linear-gradient(to top, transparent, #000 40%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 45%), linear-gradient(to top, transparent, #000 40%); mask-composite: intersect; }
+.hero-collage .hc-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; transform: rotate(-8deg) translate(2%, -6%); width: 120%; opacity: .36; }
+.hero-collage img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; filter: saturate(.9); }
+.hero + section.sec { padding-top: 36px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; position: relative; }
+.tile { background: rgba(25,25,25,.85); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; text-decoration: none; display: block; min-width: 0; }
+a.tile:hover { background: var(--surface-2); }
+.tile .v { font-size: 34px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+.tile .v small { font-size: .5em; font-weight: 700; color: var(--text-2); margin-left: 3px; letter-spacing: 0; }
+.tile .l { font-size: 13px; color: var(--text-2); margin-top: 4px; }
+@media (min-width: 761px) { .tiles.t4 { grid-template-columns: repeat(4, 1fr); } }
+.tile .bar { height: 3px; border-radius: 2px; width: 28px; margin-bottom: 10px; }
+
+/* ---------- sections ---------- */
+section.sec { padding: 64px 0 8px; }
+.sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; }
+.sec-num { font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.sec h2 { font-size: clamp(30px, 4.4vw, 48px); letter-spacing: -.03em; margin: 0; font-weight: 800; }
+.sec h2 .dot { display: inline-block; width: .3em; height: .3em; border-radius: 50%; vertical-align: middle; margin-right: .32em; }
+.sec-sub { color: var(--text-2); margin: 0 0 22px; font-size: 15px; }
+.sec h3 { font-size: 18px; margin: 30px 0 12px; letter-spacing: -.01em; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin: 0; min-width: 0; }
+.card-title { font-weight: 650; font-size: 15px; margin-bottom: 12px; }
+.more { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 11px 18px; border-radius: 999px; background: var(--text); color: #0b0b0b;
+  font-weight: 700; text-decoration: none; font-size: 15px; }
+.more:hover { opacity: .88; }
+.more small { font-weight: 500; opacity: .7; }
+.callouts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.callout { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; min-width: 0; }
+.callout .c-lbl { font-size: 11px; color: var(--text-2); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
+.callout .c-val { font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+.callout .c-sub { font-size: 13px; color: var(--text-2); margin-top: 2px; }
+
+/* ---------- charts ---------- */
+svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
+svg.chart text { font-size: 11px; fill: var(--text-2); font-family: inherit; }
+svg.chart text.val { fill: var(--text); font-weight: 600; }
+svg.chart .grid { stroke: var(--grid); stroke-width: 1; }
+svg.chart rect.b:hover { opacity: .8; }
+#tooltip { position: fixed; z-index: 3000; pointer-events: none; background: #efefef; color: #191919; padding: 7px 10px; border-radius: 8px; font-size: 12px;
+  white-space: pre-line; max-width: 320px; box-shadow: 0 6px 24px rgba(0,0,0,.5); line-height: 1.4; }
+#tooltip.rich { background: #1d1d1d; color: var(--text); border: 1px solid var(--border); padding: 12px; white-space: normal; width: 320px; max-width: calc(100vw - 16px); }
+.tt-name { font-weight: 800; font-size: 16px; letter-spacing: -.01em; }
+.tt-status { font-size: 12px; margin: 1px 0 8px; display: flex; align-items: center; gap: 6px; }
+.tt-trip { font-weight: 650; font-size: 13px; margin: 8px 0 5px; }
+.tt-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.tt-photos.many { grid-template-columns: repeat(4, 1fr); }
+.tt-photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; background: var(--surface-2); }
+.tt-hint { font-size: 11px; color: var(--text-2); margin-top: 8px; }
+
+/* ---------- travel ---------- */
+.map-card { padding: 14px 18px 18px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--text-2); margin-bottom: 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
+svg.usmap { width: 100%; max-width: 960px; height: auto; display: block; margin: 0 auto; }
+svg.usmap path { stroke: var(--page); stroke-width: .8; stroke-linejoin: round; transition: filter .12s; }
+svg.usmap .s-year { fill: var(--travel); }
+svg.usmap .s-ever { fill: var(--before); }
+svg.usmap .s-none { fill: #2a2a2a; }
+svg.usmap [data-region] { cursor: pointer; }
+svg.usmap [data-region]:hover, svg.usmap .hl { filter: brightness(1.25) drop-shadow(0 0 6px rgba(255,255,255,.35)); stroke: #fff; stroke-width: 1.4; }
+svg.usmap .inset-box { fill: rgba(255,255,255,.02); stroke: var(--axis); stroke-dasharray: 3 3; }
+svg.usmap .inset-lbl { font-size: 10.5px; fill: var(--text-2); font-family: inherit; }
+svg.usmap .dc { stroke: var(--page); stroke-width: 1.2; }
+.trips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.trip { position: relative; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; padding: 0; cursor: pointer; background: var(--surface); text-align: left; aspect-ratio: 4 / 3.4; }
+.t-strip { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.t-strip::-webkit-scrollbar { display: none; }
+.t-strip img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
+.trip .t-arrow { position: absolute; top: 42%; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 50%; border: 0; padding: 0 0 3px;
+  background: rgba(0,0,0,.6); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; opacity: 0; transition: opacity .2s; }
+.trip .t-arrow.prev { left: 8px; } .trip .t-arrow.next { right: 8px; }
+.trip:hover .t-arrow, .trip .t-arrow:focus-visible { opacity: 1; }
+.trip .t-arrow:hover { background: rgba(0,0,0,.85); }
+@media (hover: none) { .trip .t-arrow { display: none; } }   /* swipe instead */
+.trip .t-txt { position: absolute; inset: auto 0 0 0; padding: 30px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,.85)); pointer-events: none; }
+.trip .t-place { font-weight: 800; font-size: 16px; letter-spacing: -.01em; line-height: 1.15; }
+.trip .t-region { font-size: 12px; color: #cfcfcf; display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+.trip .t-count { position: absolute; top: 8px; right: 8px; font-size: 11px; background: rgba(0,0,0,.6); border-radius: 999px; padding: 2px 8px; pointer-events: none; font-variant-numeric: tabular-nums; }
+
+.home-photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.home-photo { padding: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; cursor: zoom-in; background: var(--surface); }
+.home-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .3s; }
+.home-photo:hover img { transform: scale(1.04); }
+
+/* ---------- music ---------- */
+.minutes { background: radial-gradient(ellipse at 20% 0%, rgba(30,215,96,.22), transparent 60%), var(--surface); }
+.minutes .big { font-size: clamp(56px, 9vw, 104px); font-weight: 850; letter-spacing: -.05em; line-height: 1; color: var(--music); }
+.minutes .unit { font-size: 20px; font-weight: 700; margin-top: 4px; }
+.minutes .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; color: var(--text-2); font-size: 14px; }
+.minutes .facts b { color: var(--text); font-size: 18px; display: block; }
+.badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; background: rgba(30,215,96,.12); border: 1px solid rgba(30,215,96,.35); color: #b8f5cd;
+  padding: 7px 14px; border-radius: 999px; font-size: 14px; }
+.badge b { color: var(--music); }
+.screens { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+.screen { padding: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); cursor: zoom-in; display: block; }
+.screen img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; transition: transform .3s; }
+.screen:hover img { transform: scale(1.02); }
+ol.rank { list-style: none; margin: 0; padding: 0; counter-reset: r; }
+ol.rank li { counter-increment: r; display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--grid); }
+ol.rank li:last-child { border-bottom: 0; }
+ol.rank li::before { content: counter(r); font-size: 22px; font-weight: 800; color: var(--text-2); text-align: center; }
+ol.rank li:first-child::before { color: var(--music); }
+ol.rank .r-main { font-weight: 700; font-size: 16px; line-height: 1.2; }
+ol.rank .r-sub { font-size: 13px; color: var(--text-2); }
+ol.rank li:first-child .r-main { font-size: 19px; }
+
+/* ---------- decks (top lists) ---------- */
+.deck { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); background: #111; outline: none; }
+.deck:focus-visible { box-shadow: 0 0 0 2px var(--text); }
+.slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.slides::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; position: relative; min-height: 540px; display: flex; align-items: center; overflow: hidden; }
+.slide .bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: blur(2px) brightness(.32) saturate(1.1); transform: scale(1.06); }
+.slide .bg.cover-bg { filter: blur(28px) brightness(.35) saturate(1.2); transform: scale(1.3); }
+.slide .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.15)); }
+.slide-in { position: relative; width: 100%; padding: 40px 72px 64px; }
+.s-title { text-align: center; }
+.s-title .kicker { font-size: 14px; text-transform: uppercase; letter-spacing: .16em; color: var(--text-2); }
+.s-title h3 { font-size: clamp(38px, 6vw, 76px); letter-spacing: -.04em; line-height: 1; margin: 10px 0 14px; font-weight: 850; }
+.s-title .hint { color: var(--text-2); font-size: 15px; }
+.collage { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; opacity: .22; filter: grayscale(.3); transform: rotate(-6deg) scale(1.25); }
+.collage img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 6px; }
+.collage::after { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side, rgba(17,17,17,.6), #111); }
+.s-hm h3 { font-size: 30px; letter-spacing: -.02em; margin: 0 0 4px; }
+.s-hm .note { color: var(--text-2); margin-bottom: 22px; }
+.hm-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.hm-grid > div { width: calc((100% - 64px) / 5); }   /* five across, centered when there are fewer */
+.hm-grid img, .poster-ph { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.5); background: var(--surface-3); }
+.hm-grid .hm-t { font-weight: 700; margin-top: 8px; font-size: 14px; line-height: 1.2; }
+.hm-grid .hm-y { color: var(--text-2); font-size: 12px; }
+.s-rank { display: grid; grid-template-columns: minmax(180px, 290px) 1fr; gap: 40px; align-items: center; }
+.s-rank .poster { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,.6); background: var(--surface-3); }
+.s-rank .num { font-size: clamp(64px, 10vw, 130px); font-weight: 900; letter-spacing: -.06em; line-height: .85; color: transparent; -webkit-text-stroke: 2px var(--c, var(--movie)); }
+.s-rank .bonus { display: inline-flex; flex-direction: column; gap: 2px; }
+.s-rank .bonus .b-tag { align-self: flex-start; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: .16em; background: #ff5a4a; color: #140303; border-radius: 6px; padding: 5px 12px; }
+.s-rank .bonus .b-big { font-size: clamp(44px, 6.4vw, 84px); font-weight: 900; letter-spacing: -.045em; line-height: .95; color: #ff5a4a; margin-top: 8px; }
+.s-rank h4 { font-size: clamp(28px, 4.2vw, 52px); letter-spacing: -.03em; line-height: 1.02; margin: 14px 0 10px; font-weight: 850; }
+.s-rank .meta { color: #cfcfcf; font-size: 15px; }
+.s-rank .tagline { font-style: italic; color: #d6d6d6; margin-top: 14px; font-size: 20px; }
+.s-rank .overview { color: #d0d0d0; margin-top: 12px; font-size: 16.5px; line-height: 1.5; max-width: 660px; }
+.s-rank .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.s-rank .pills { align-items: center; gap: 8px; }
+.s-rank .pills + .pills { margin-top: 10px; }
+.fan { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.fan .poster { width: 58%; }
+.s-books { display: grid; gap: 10px; margin-top: 16px; }
+.s-book .s-bt { font-weight: 750; font-size: 15px; }
+.s-book .pills { margin-top: 6px; }
+.pill { font-size: 14px; border-radius: 999px; padding: 5px 13px; display: inline-flex; align-items: center; gap: 6px; line-height: 1.2; }
+.pill.genre { border: 1px solid rgba(255,255,255,.22); color: #ddd; background: rgba(0,0,0,.25); }
+.pill.score { border-radius: 7px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.12); font-weight: 800; font-size: 16px; padding: 4px 11px 4px 4px; cursor: default; color: #fff; }
+.pill.score i { font-style: normal; font-size: 12px; font-weight: 800; letter-spacing: .02em; border-radius: 4px; padding: 3px 6px; color: #111; background: var(--sc, #ddd); }
+.pill.score.imdb { --sc: #f5c518; } .pill.score.you { --sc: var(--c, #fff); } .pill.score.gr { --sc: #f4f1ea; } .pill.score.gr i { color: #382110; }
+.pill.score.rt { padding-left: 8px; gap: 5px; } .pill.score.rt i { background: none; padding: 0; font-size: 17px; }
+.pill.score.mc { background: #66cc33; color: #111; border-color: #66cc33; padding: 4px 9px; border-radius: 6px; }
+.pill.score.lb { padding-left: 9px; gap: 7px; } .pill.score.lb i { background: none; padding: 0; display: inline-flex; gap: 2px; }
+.lb-dots b { width: 8px; height: 8px; border-radius: 50%; display: block; } .lb-dots b:nth-child(1) { background: #ff8000; } .lb-dots b:nth-child(2) { background: #00e054; } .lb-dots b:nth-child(3) { background: #40bcf4; }
+.pill.date { background: var(--c, #fff); color: #0b0b0b; font-weight: 700; }
+.pill-sep { display: none; }   /* the groups look different enough; a divider would dangle where the row wraps */
+.poster-btn { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; width: 100%; border-radius: 12px; position: relative; }
+.poster-btn::after { content: "Details"; position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); background: rgba(0,0,0,.75); border: 1px solid rgba(255,255,255,.2); border-radius: 999px;
+  padding: 4px 12px; font-size: 12px; opacity: 0; transition: opacity .15s; pointer-events: none; }
+.poster-btn:hover::after, .poster-btn:focus-visible::after { opacity: 1; }
+.poster-btn.plain::after { display: none; }
+.hm-grid .poster-btn { border-radius: 10px; }
+.deck-nav { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; align-items: center; justify-content: center; gap: 14px; pointer-events: none; }
+.dots { display: flex; gap: 6px; pointer-events: auto; flex-wrap: wrap; justify-content: center; max-width: 70%; }
+.dots button { width: 8px; height: 8px; border-radius: 50%; border: 0; background: rgba(255,255,255,.3); padding: 0; cursor: pointer; }
+.dots button[aria-current="true"] { background: #fff; width: 22px; border-radius: 4px; }
+.deck .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: rgba(20,20,20,.75);
+  cursor: pointer; font-size: 22px; line-height: 1; display: flex; align-items: center; justify-content: center; z-index: 2; }
+.deck .arrow:hover { background: #333; }
+.deck .arrow:disabled { opacity: .25; cursor: default; }
+.deck .prev { left: 14px; } .deck .next { right: 14px; }
+.deck-count { position: absolute; top: 14px; right: 18px; font-size: 12px; color: var(--text-2); z-index: 2; font-variant-numeric: tabular-nums; }
+
+/* ---------- books ---------- */
+.podium { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 16px; align-items: end; }
+.pod { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.pod.first { background: radial-gradient(ellipse at 50% 0%, rgba(240,160,60,.2), transparent 70%), var(--surface); border-color: rgba(240,160,60,.4); }
+.pod-rank { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--book); font-weight: 700; }
+.pod-books { display: flex; gap: 14px; }
+.pod-book { flex: 1; min-width: 0; }
+.cover { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 8px; box-shadow: 0 10px 28px rgba(0,0,0,.5); background: var(--surface-3); }
+.cover-ph { display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px; font-weight: 700; font-size: 13px; background: linear-gradient(135deg, #3a2a10, #f0a03c 160%); }
+.pod-book .b-t { font-weight: 750; margin-top: 10px; line-height: 1.2; }
+.pod-book .b-a { color: var(--text-2); font-size: 13px; }
+.pod.second, .pod.third { max-width: 100%; }
+.pod.second .pod-book, .pod.third .pod-book { max-width: 72%; margin: 0 auto; }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 18px 14px; }
+.shelf .b-t { font-weight: 650; font-size: 13px; margin-top: 8px; line-height: 1.2; }
+.shelf .b-m { color: var(--text-2); font-size: 12px; margin-top: 2px; }
+.stars { color: var(--book); letter-spacing: 1px; font-size: 12px; }
+.stars i { color: #444; font-style: normal; }
+
+/* ---------- running ---------- */
+.races { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.race { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.race-img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-bottom: 3px solid var(--run); background: var(--surface-2); }
+.race-img.none { display: flex; align-items: center; justify-content: center; font-size: 44px; background: linear-gradient(135deg, #3a1606, #fc5200 140%); }
+.race-body { padding: 12px 16px 14px; }
+.race .c-lbl { font-size: 11px; color: var(--text-2); text-transform: uppercase; letter-spacing: .06em; }
+.race .c-val { font-size: 19px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; margin: 2px 0; }
+.race .c-sub { font-size: 13px; color: var(--text-2); }
+.race .c-sub b { color: var(--text); }
+
+/* ---------- highlights ---------- */
+.hl-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.hl-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; cursor: zoom-in; }
+.hl-body { padding: 16px 18px 18px; }
+.hl-body h3 { margin: 0 0 6px; font-size: 22px; letter-spacing: -.02em; }
+.hl-body p { margin: 0; color: var(--text-2); }
+footer { color: var(--text-2); font-size: 12px; padding: 64px 0 40px; }
+footer p { margin: 4px 0; }
+
+/* ---------- modal (photo gallery) ---------- */
+dialog#modal { border: 1px solid var(--border); border-radius: 16px; background: #141414; color: var(--text); padding: 0; width: min(1100px, 96vw); max-height: 94vh; overflow: hidden; }
+dialog#modal::backdrop { background: rgba(0,0,0,.8); }
+.g-body { padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 10px; max-height: 94vh; }
+.g-head { display: flex; align-items: baseline; gap: 12px; padding-right: 40px; }
+.g-head h2 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
+.g-head .muted { font-size: 14px; }
+.g-close { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--surface-2); cursor: pointer; font-size: 20px; z-index: 3; }
+.g-close:hover { background: var(--surface-3); }
+.g-main { position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; flex: 1; background: #0b0b0b; border-radius: 10px; }
+.g-main img { max-width: 100%; max-height: calc(94vh - 190px); width: auto; height: auto; object-fit: contain; border-radius: 10px; }
+.g-main .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border); background: rgba(20,20,20,.75); cursor: pointer; font-size: 22px; }
+.g-main .prev { left: 10px; } .g-main .next { right: 10px; }
+.g-cap { font-size: 13px; color: var(--text-2); text-align: center; }
+.g-thumbs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.g-thumbs button { flex: none; padding: 0; border: 2px solid transparent; border-radius: 8px; background: none; cursor: pointer; overflow: hidden; }
+.g-thumbs button[aria-current="true"] { border-color: #fff; }
+.g-thumbs img { width: 64px; height: 64px; object-fit: cover; }
+
+dialog#modal.details { width: min(860px, 96vw); }
+.m-body { padding: 24px; overflow: auto; max-height: 94vh; }
+.m-head { display: flex; gap: 22px; align-items: flex-start; }
+.m-head .m-poster { width: 190px; flex: none; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; background: var(--surface-3); }
+.m-title { font-size: 30px; font-weight: 850; letter-spacing: -.03em; margin: 0 0 4px; line-height: 1.1; padding-right: 36px; }
+.m-meta { color: var(--text-2); font-size: 14px; margin-bottom: 12px; }
+.m-scores { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.score { background: var(--surface-3); border-radius: 8px; padding: 6px 10px; font-size: 12px; color: var(--text-2); }
+.score b { display: block; font-size: 18px; color: var(--text); }
+.m-tag { font-style: italic; color: #d6d6d6; margin: 0 0 8px; }
+.m-plot { font-size: 14px; margin: 0 0 12px; line-height: 1.5; }
+.m-dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 14px; margin: 0 0 12px; }
+.m-dl dt { color: var(--text-2); } .m-dl dd { margin: 0; }
+.m-body h3 { font-size: 16px; margin: 22px 0 10px; }
+.m-body a { color: var(--text); }
+.cast-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 12px; }
+.cast-row > div { text-align: center; font-size: 12px; }
+.cast-row .ch { color: var(--text-2); }
+.avatar { width: 72px; height: 72px; margin: 0 auto 6px; border-radius: 50%; overflow: hidden; background: var(--surface-3); display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--text-2); font-size: 20px; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 760px) {
+  .wrap { padding: 0 14px; }
+  .topbar .wrap { gap: 10px; }
+  .export-btn { padding: 5px 11px; }
+  .hero { padding: 36px 0 0; }
+  .hero .sub { font-size: 16px; }
+  .hero + section.sec { padding-top: 26px; }
+  .hero-collage { width: 100%; right: -20px; }
+  .hero-collage .hc-grid { opacity: .24; grid-template-columns: repeat(5, 1fr); }
+  .tiles { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .tile { padding: 12px; }
+  .tile .v { font-size: 26px; }
+  section.sec { padding-top: 48px; }
+  .trips { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .home-photos { gap: 6px; }
+  .screens { grid-template-columns: repeat(3, 78%); overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; scrollbar-width: none; }
+  .screen { scroll-snap-align: start; }
+  .m-body { padding: 16px; }
+  .m-head { flex-direction: column; } .m-head .m-poster { width: 130px; }
+  .m-title { font-size: 24px; }
+  .cast-row { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 10px; }
+  .avatar { width: 56px; height: 56px; font-size: 16px; }
+  .s-rank .tagline { font-size: 17px; } .s-rank .overview { font-size: 15px; }
+  .trip .t-place { font-size: 14px; }
+  .slide { min-height: 0; align-items: flex-start; }
+  .slide-in { padding: 28px 18px 56px; }
+  .deck .arrow { display: none; }
+  .s-title { padding-top: 90px; padding-bottom: 110px; }
+  .hm-grid { gap: 10px; } .hm-grid > div { width: calc((100% - 20px) / 3); }
+  .s-rank { grid-template-columns: 1fr; gap: 18px; }
+  .s-rank .poster { width: 56%; margin: 0 auto; }
+  .fan { flex-direction: row; justify-content: center; gap: 12px; width: 84%; margin: 0 auto; } .fan .poster { width: calc(50% - 6px); margin: 0; }
+  .s-rank .num { font-size: 72px; }
+  .podium { grid-template-columns: 1fr; }
+  .pod.second .pod-book, .pod.third .pod-book { max-width: 50%; }
+  .shelf { grid-template-columns: repeat(3, 1fr); gap: 14px 10px; }
+  .races { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .race-body { padding: 8px 10px 10px; }
+  .race .c-val { font-size: 15px; }
+  .g-body { padding: 12px; }
+  .g-thumbs img { width: 52px; height: 52px; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="tooltip" role="tooltip" hidden></div>
+<dialog id="modal" aria-label="Photos"></dialog>
+<script src="data/wrapped-data.js"></script>
+<script id="app-script">
+'use strict';
+const W = window.WRAPPED;
+const EXPORTED = window.WRAPPED_EXPORT || null;   // set only in an exported copy: { at }
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmtN = (n, d) => n == null || isNaN(n) ? '–' : Number(n).toLocaleString('en-US', { maximumFractionDigits: d == null ? (Math.abs(n) >= 100 ? 0 : 1) : d, minimumFractionDigits: 0 });
+const plural = (n, w, p) => fmtN(n, 0) + ' ' + (n === 1 ? w : p || w + 's');
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const parseDay = s => { const m = /^(\d+)-(\d+)-(\d+)/.exec(s || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
+const fmtDate = s => { const d = parseDay(s); return d ? MONTHS[d.getMonth()] + ' ' + d.getDate() : ''; };
+const fmtDur = s => { const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = Math.round(s % 60);
+  return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
+const tileVal = t => t ? t[0] : '–';   // tile values come from the two sites' own pages (trusted HTML, e.g. "8:35<small>/mi</small>")
+const findTile = (tiles, label) => tiles.find(t => t[1] === label);
+const sec = (id, n, title, color, sub) => '<section class="sec" id="' + id + '"><div class="wrap"><div class="sec-head"><span class="sec-num">' + String(n).padStart(2, '0') +
+  '</span><h2><span class="dot" style="background:' + color + '"></span>' + esc(title) + '</h2></div>' + (sub ? '<p class="sec-sub">' + sub + '</p>' : '');
+const END = '</div></section>';
+const tiles = (list, color, cls) => '<div class="tiles' + (cls ? ' ' + cls : '') + '">' + list.filter(Boolean).map(([v, l, href]) =>
+  (href ? '<a class="tile" href="' + href + '">' : '<div class="tile">') + (color ? '<div class="bar" style="background:' + color + '"></div>' : '') +
+  '<div class="v">' + v + '</div><div class="l">' + esc(l) + '</div>' + (href ? '</a>' : '</div>')).join('') + '</div>';
+const callout = (lbl, val, sub) => '<div class="callout"><div class="c-lbl">' + esc(lbl) + '</div><div class="c-val">' + esc(val) + '</div>' + (sub ? '<div class="c-sub">' + esc(sub) + '</div>' : '') + '</div>';
+
+// Vertical bar chart: data = [[label, value, tip], ...].
+function bars(data, color, opts = {}) {
+  const W0 = 560, H = 210, pl = 28, pb = 22, pt = 18, iw = W0 - pl - 6, ih = H - pb - pt;
+  const max = Math.max(1, ...data.map(d => d[1])), step = Math.max(1, Math.ceil(max / 4 / (max > 20 ? 5 : 1)) * (max > 20 ? 5 : 1));
+  const top = Math.ceil(max / step) * step, bw = iw / data.length;
+  let s = '<svg class="chart" viewBox="0 0 ' + W0 + ' ' + H + '" role="img" aria-label="' + esc(opts.label || '') + '">';
+  for (let v = 0; v <= top; v += step) { const y = pt + ih - v / top * ih; s += '<line class="grid" x1="' + pl + '" x2="' + (W0 - 6) + '" y1="' + y + '" y2="' + y + '"/><text x="' + (pl - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + v + '</text>'; }
+  data.forEach(([l, v, tip], i) => {
+    const h = v / top * ih, x = pl + i * bw + bw * .16, w = bw * .68, y = pt + ih - h, peak = v === max;
+    s += '<rect class="b" x="' + x + '" y="' + y + '" width="' + w + '" height="' + Math.max(h, v ? 1 : 0) + '" rx="3" fill="' + color + '"' + (peak || opts.solid ? '' : ' fill-opacity=".72"') + ' data-tip="' + esc(tip || l + ': ' + v) + '"/>' +
+      (peak || opts.values ? '<text class="val" x="' + (x + w / 2) + '" y="' + (y - 5) + '" text-anchor="middle">' + v + '</text>' : '') +
+      '<text x="' + (x + w / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(l) + '</text>';
+  });
+  return s + '</svg>';
+}
+
+// ======================= hero =======================
+// Round-robin over each kind of picture so the mix stays varied.
+function heroPics(n) {
+  const topIds = new Set(W.books.top.flatMap(t => t.ids));
+  const kinds = [W.travel.trips.map(t => t.photos[0]), W.movies.collage.movies, W.books.list.filter(b => !topIds.has(b.id)).map(b => b.cover), W.movies.collage.tv, W.strava.races.map(r => r.img)]
+    .map(k => k.filter(Boolean));
+  const out = [];
+  for (let i = 0; out.length < n && kinds.some(k => i < k.length); i++) for (const k of kinds) if (i < k.length && out.length < n) out.push(k[i]);
+  return out;
+}
+function hero() {
+  const pics = heroPics(35);
+  return '<header class="hero"><div class="wrap">' + (pics.length ? '<div class="hero-collage" aria-hidden="true"><div class="hc-grid">' + pics.map(src => '<img src="' + src + '" alt="">').join('') + '</div></div>' : '') + '<h1>' + esc(W.name) + '’s <span class="grad">' + W.year + '</span><br>Wrapped</h1>' +
+    '<p class="sub">' + esc(W.subtitle || 'Everywhere I went, everything I listened to, watched, read and ran.') + '</p></div></header>';
+}
+
+// ======================= travel =======================
+const STATUS = { year: ['Visited in ' + W.year, 'var(--travel)'], ever: ['Visited before ' + W.year, 'var(--before)'], none: ['Not yet', '#444'] };
+const tripsIn = region => W.travel.trips.filter(t => t.region === region);
+function travel() {
+  const T = W.travel, regions = T.states.concat(T.inset.countries);
+  const dc = T.states.find(s => s.name === 'District of Columbia');
+  const shape = s => '<path class="s-' + s.status + (s.name === 'District of Columbia' ? ' dc' : '') + '" d="' + s.d + '"' + (s.status !== 'none' ? ' data-region="' + esc(s.name) + '"' : '') + '><title>' + esc(s.name) + '</title></path>';
+  const b = T.inset.box;
+  const map = '<svg class="usmap" viewBox="' + T.viewBox + '" role="img" aria-label="Map of the states visited">' +
+    T.states.filter(s => s !== dc).map(shape).join('') + (dc ? shape(dc) : '') +
+    '<rect class="inset-box" x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '" rx="6"/><text class="inset-lbl" x="' + (b.x + 7) + '" y="' + (b.y + 13) + '">Caribbean</text>' +
+    T.inset.countries.map(shape).join('') + '</svg>';
+  const trip = t => { const n = t.photos.length;
+    return '<div class="trip" role="button" tabindex="0" data-trip="' + esc(t.place + '|' + t.region) + '" data-hl="' + esc(t.region) + '" aria-label="' + esc(t.place + ': ' + plural(n, 'photo')) + '">' +
+      '<div class="t-strip">' + t.photos.map(src => '<img src="' + src + '" alt="" loading="lazy" draggable="false">').join('') + '</div>' +
+      '<span class="t-count">' + (n > 1 ? '1 / ' + n : '1 photo') + '</span>' +
+      (n > 1 ? '<button class="t-arrow prev" data-tstep="-1" aria-label="Previous photo">‹</button><button class="t-arrow next" data-tstep="1" aria-label="Next photo">›</button>' : '') +
+      '<div class="t-txt"><div class="t-place">' + esc(t.place) + '</div><div class="t-region"><span class="swatch" style="background:var(--travel)"></span>' + esc(t.region === t.place ? 'Abroad' : t.region) + '</div></div></div>'; };
+  return sec('travel', 1, 'Travel', 'var(--travel)', (matchMedia('(hover: hover)').matches ? 'Hover over a state to see the trips, or click one for the photos. Flip through a trip’s photos with its arrows.' : 'Tap a state for its photos, or swipe through a trip’s photos.')) +
+    tiles([[fmtN(T.counts.year), 'states this year'], [fmtN(T.counts.ever), 'states all-time'], [fmtN(T.counts.countries), T.counts.countries === 1 ? 'country abroad' : 'countries abroad'], [fmtN(T.counts.trips), 'trips']], 'var(--travel)') +
+    '<div class="card map-card" style="margin-top:16px"><div class="legend"><span><i class="swatch" style="background:var(--travel)"></i>' + W.year + '</span><span><i class="swatch" style="background:var(--before)"></i>Before ' + W.year +
+    '</span><span><i class="swatch" style="background:#2a2a2a"></i>Not yet</span></div>' + map + '</div>' +
+    '<h3>Trips</h3><div class="trips">' + T.trips.filter(t => !t.home).map(trip).join('') + '</div>' + homeBlock() + END;
+}
+// Favorite photos from around home, from the home folder in Map Data.
+function homeBlock() {
+  const h = W.travel.trips.find(t => t.home); if (!h) return '';
+  return '<h3>Home: ' + esc(h.place) + '</h3><div class="home-photos">' + h.photos.map((src, i) => '<button class="home-photo" data-home="' + i + '" data-hl="' + esc(h.region) + '" aria-label="' + esc(h.place + ' photo ' + (i + 1)) + '">' +
+    '<img src="' + src + '" alt="" loading="lazy"></button>').join('') + '</div>';
+}
+function regionTip(name) {
+  const s = W.travel.states.concat(W.travel.inset.countries).find(x => x.name === name); if (!s) return '';
+  const home = name === W.travel.home, trips = tripsIn(name);
+  const [label, color] = STATUS[s.status];
+  // States from before this year just show the name (the legend explains the color).
+  let h = '<div class="tt-name">' + esc(name) + '</div>' + (s.status === 'year' || home ? '<div class="tt-status"><span class="swatch" style="background:' + color + '"></span>' + esc(home ? 'Home · ' + label.toLowerCase() : label) + '</div>' : '');
+  const many = trips.reduce((n, t) => n + t.photos.length, 0) > 6;
+  for (const t of trips) {
+    if (t.place !== name) h += '<div class="tt-trip">' + esc(t.place) + '</div>';
+    if (t.photos.length) h += '<div class="tt-photos' + (many ? ' many' : '') + '">' + t.photos.map(p => '<img src="' + p + '" alt="">').join('') + '</div>';
+  }
+  if (!trips.length && !home && s.status === 'year') h += '<div class="muted" style="font-size:12px">No photos from this one.</div>';
+  if (trips.some(t => t.photos.length)) h += '<div class="tt-hint">Click for all ' + plural(trips.reduce((n, t) => n + t.photos.length, 0), 'photo') + '</div>';
+  return h;
+}
+
+// ======================= music =======================
+function music() {
+  const M = W.music, hrs = M.minutes / 60;
+  return sec('music', 2, 'Music', 'var(--music)', 'From my Spotify Wrapped.') +
+    '<div><div class="card minutes"><div class="big">' + fmtN(M.minutes) + '</div><div class="unit">minutes listened</div>' +
+    '<div class="facts"><span><b>' + fmtN(hrs, 0) + '</b>hours</span><span><b>' + fmtN(M.minutes / 1440, 1) + '</b>days of nonstop music</span><span><b>' + fmtN(M.minutes / 365, 0) + '</b>minutes a day</span></div>' +
+    '<div class="badge">Top <b>' + M.topPercent + '%</b> of listeners, outplaying ' + esc(M.outplayed) + ' people</div></div>' +
+    '</div>' +
+    '<div class="screens">' + M.screens.map((x, i) => '<button class="screen" data-shot="' + i + '" aria-label="' + esc(x.label) + '"><img src="' + x.src + '" alt="' + esc('Spotify Wrapped: ' + x.label + ' (' + (x.label === 'Top artists' ? M.artists : x.label === 'Top songs' ? M.songs.map(s => s[0] + ' by ' + s[1]) : M.genres).join(', ') + ')') + '" loading="lazy"></button>').join('') + '</div>' + END;
+}
+
+// ======================= movies & TV =======================
+function movies() {
+  const M = W.movies, t = l => findTile(M.tiles, l);
+  const pick = ['movies watched', 'hours of movies', 'movies per week', 'unique films', 'TV shows', 'seasons watched', 'episodes (est.)', 'total hours of screen time'];
+  const long = { Monday: 'Mon', Tuesday: 'Tue', Wednesday: 'Wed', Thursday: 'Thu', Friday: 'Fri', Saturday: 'Sat', Sunday: 'Sun' };
+  return sec('movies', 3, 'Movies & TV', 'var(--movie)', 'The headline numbers from my Movie Wrapped.') +
+    tiles(pick.map(l => t(l) && [t(l)[0], l.replace(' (est.)', '')]), 'var(--movie)', 't4') +
+    '<div class="grid2" style="margin-top:16px"><div class="card"><div class="card-title">Movies per month</div>' + bars(M.byMonth.map(([m, v]) => [m.slice(0, 3), v, m + ': ' + plural(v, 'movie')]), 'var(--movie)', { label: 'Movies per month', values: true, solid: true }) + '</div>' +
+    '<div class="card"><div class="card-title">Movies by day of the week</div>' + bars(M.byDay.map(([d, v]) => [long[d] || d, v, d + ': ' + plural(v, 'movie')]), 'var(--tv)', { label: 'Movies by day of the week', values: true, solid: true }) + '</div></div>' +
+    (M.export ? '<a class="more" href="' + M.export + '" target="_blank" rel="noopener">See the full Movie Wrapped →</a>' : '') + END;
+}
+
+// ======================= top lists =======================
+const posterImg = (m, cls) => '<button class="poster-btn" data-title="' + esc(m.id) + '" aria-label="' + esc('Details for ' + m.title) + '">' +
+  (m.poster ? '<img class="' + cls + '" src="' + m.poster + '" alt="">' : '<div class="' + cls + ' poster-ph"></div>') + '</button>';
+// Each score says where it's from on hover (the tooltip) and to screen readers (aria-label).
+const scorePill = (cls, label, tip, value) => '<span class="pill score ' + cls + '" data-tip="' + esc(tip + ': ' + value) + '" aria-label="' + esc(tip + ': ' + value) + '">' + label + esc(value) + '</span>';
+const scorePills = m => [m.imdb && scorePill('imdb', '<i>IMDb</i>', 'IMDb rating', m.imdb), m.letterboxd && scorePill('lb', '<i class="lb-dots"><b></b><b></b><b></b></i>', 'Letterboxd', fmtN(m.letterboxd, 1)),
+  m.rt != null && scorePill('rt', '<i aria-hidden="true">🍅</i>', 'Rotten Tomatoes', m.rt + '%'), m.meta != null && scorePill('mc', '', 'Metacritic', m.meta),
+  m.yourRating && scorePill('you', '<i>Me</i>', 'My rating', m.yourRating + '/10')].filter(Boolean);
+const pillRow = groups => '<div class="pills">' + groups.filter(g => g.length).map(g => g.join('')).join('<span class="pill-sep"></span>') + '</div>';
+const mins = m => m.runtime ? Math.floor(m.runtime / 60) + 'h ' + m.runtime % 60 + 'm' : '';
+function seasonsText(s) {
+  const n = (s || '').match(/\d+/g) || [], c = {}; n.forEach(x => c[x] = (c[x] || 0) + 1);
+  const keys = Object.keys(c); if (!keys.length) return '';
+  return (keys.length > 1 ? 'Seasons ' : 'Season ') + keys.join(', ') + (n.length > keys.length ? ' (rewatched)' : '');
+}
+function rankSlide(m, rank, color, opts = {}) {
+  const meta = [m.year, m.seasons ? seasonsText(m.seasons) : mins(m), m.directors && !m.seasons ? 'Dir. ' + m.directors.split(',')[0] : ''].filter(Boolean).join(' · ');
+  const genres = (m.genres || '').split(',').map(g => g.trim()).filter(Boolean).slice(0, 3).map(g => '<span class="pill genre">' + esc(g) + '</span>');
+  const date = m.watched && !m.seasons ? ['<span class="pill date">Watched ' + fmtDate(m.watched) + '</span>'] : [];
+  return '<div class="slide" style="--c:' + color + '">' + (m.backdrop ? '<div class="bg" style="background-image:url(\'' + m.backdrop + '\')"></div>' : '') +
+    '<div class="slide-in s-rank">' + posterImg(m, 'poster') + '<div>' + (opts.bonus ? '<div class="bonus"><span class="b-tag">Bonus</span><span class="b-big">' + esc(opts.bonus) + '</span></div>' : '<div class="num">#' + rank + '</div>') +
+    '<h4>' + esc(m.title) + '</h4><div class="meta">' + esc(meta) + '</div>' + (m.tagline ? '<div class="tagline">“' + esc(m.tagline) + '”</div>' : '') +
+    (m.overview ? '<div class="overview">' + esc(m.overview) + '</div>' : '') + pillRow([genres, date]) + pillRow([scorePills(m)]) + '</div></div></div>';
+}
+// The collage uses titles that are not on the list, so the background doesn't give anything away.
+function titleSlide(kicker, title, hint, srcs) {
+  const pics = srcs.length ? Array.from({ length: 18 }, (_, i) => srcs[i % srcs.length]) : [];
+  return '<div class="slide"><div class="collage" aria-hidden="true">' + pics.map(src => '<img src="' + src + '" alt="">').join('') + '</div>' +
+    '<div class="slide-in s-title"><div class="kicker">' + esc(kicker) + '</div><h3>' + title + '</h3><div class="hint">' + esc(hint) + '</div></div></div>';
+}
+function deck(id, label, slides) {
+  return '<div class="deck" id="deck-' + id + '" data-deck tabindex="0" role="region" aria-roledescription="carousel" aria-label="' + esc(label) + '">' +
+    '<div class="slides">' + slides.join('') + '</div><button class="arrow prev" aria-label="Previous">‹</button><button class="arrow next" aria-label="Next">›</button>' +
+    '<div class="deck-count"></div><div class="deck-nav"><div class="dots">' + slides.map((_, i) => '<button aria-label="Slide ' + (i + 1) + '"></button>').join('') + '</div></div></div>';
+}
+function lists() {
+  const M = W.movies, top = M.top;
+  const movieSlides = [titleSlide(W.year + ' in movies', 'My Top 10 <span class="grad">Movies</span>', 'Swipe or use the arrows →', M.collage.movies),
+    '<div class="slide"><div class="slide-in s-hm"><h3>Honorable mentions</h3><div class="note">In no particular order.</div><div class="hm-grid">' +
+      M.honorable.map(m => '<div>' + posterImg(m, '') + '<div class="hm-t">' + esc(m.title) + '</div><div class="hm-y">' + esc(m.year || '') + '</div></div>').join('') + '</div></div></div>']
+    .concat(top.map((m, i) => [m, i + 1]).reverse().map(([m, r]) => rankSlide(m, r, 'var(--movie)')))
+    .concat(M.worst ? [rankSlide(M.worst, 0, '#ff5a4a', { bonus: 'My least favorite' })] : []);
+  const tvSlides = [titleSlide(W.year + ' in TV', 'My Top 5 <span class="grad">TV Shows</span>', 'Swipe or use the arrows →', M.collage.tv)]
+    .concat(M.tv.map((m, i) => [m, i + 1]).reverse().map(([m, r]) => rankSlide(m, r, 'var(--tv)')));
+  return sec('lists', 4, 'Top lists', 'var(--movie)', 'My favorites of the year, counting down.') + deck('movies', 'Top 10 movies', movieSlides) +
+    '<div style="height:18px"></div>' + deck('tv', 'Top 5 TV shows', tvSlides) + END;
+}
+
+// ======================= books =======================
+const stars = r => '<span class="stars" aria-label="' + r + ' stars">' + '★'.repeat(r) + '<i>' + '★'.repeat(5 - r) + '</i></span>';
+const coverImg = b => b.cover ? '<img class="cover" src="' + b.cover + '" alt="' + esc('Cover of ' + b.title) + '" loading="lazy">' : '<div class="cover cover-ph">' + esc(b.title) + '</div>';
+// Several books of one series on one slide: the covers fanned out, the series description, and each book's rating and date.
+function seriesSlide(t, bs) {
+  const meta = [bs[0].author, 'Books ' + bs.map(b => (b.series.match(/#([\d.]+)$/) || [])[1]).filter(Boolean).join(' & '), fmtN(bs.reduce((s, b) => s + b.pages, 0)) + ' pages'].filter(Boolean).join(' · ');
+  return '<div class="slide" style="--c:var(--book)">' + (bs[0].cover ? '<div class="bg cover-bg" style="background-image:url(\'' + bs[0].cover + '\')"></div>' : '') +
+    '<div class="slide-in s-rank"><div class="fan">' + bs.map(b => b.cover ? '<img class="poster" src="' + b.cover + '" alt="' + esc('Cover of ' + b.title) + '">' : '<div class="poster cover-ph">' + esc(b.title) + '</div>').join('') + '</div>' +
+    '<div><div class="num">#' + esc(t.rank) + '</div><h4>' + esc(t.series) + '</h4><div class="tagline" style="margin-top:0">' + esc(bs.map(b => b.title).join(' & ')) + '</div>' +
+    '<div class="meta">' + esc(meta) + '</div>' + (t.description ? '<div class="overview">' + esc(t.description) + '</div>' : '') +
+    '<div class="s-books">' + bs.map(b => '<div class="s-book"><span class="s-bt">' + esc(b.title) + '</span>' + pillRow([b.finished ? ['<span class="pill date">Finished ' + fmtDate(b.finished) + '</span>'] : [],
+      b.goodreads ? [scorePill('gr', '<i>Goodreads</i>', 'Goodreads average rating', fmtN(b.goodreads, 2) + ' ★')] : []]) + '</div>').join('') + '</div></div></div></div>';
+}
+function bookSlide(b, rank) {
+  const meta = [b.author, b.series, b.published, b.pages ? fmtN(b.pages) + ' pages' : ''].filter(Boolean).join(' · ');
+  const n = String(rank);
+  return '<div class="slide" style="--c:var(--book)">' + (b.cover ? '<div class="bg cover-bg" style="background-image:url(\'' + b.cover + '\')"></div>' : '') +
+    '<div class="slide-in s-rank">' + (b.cover ? '<img class="poster" src="' + b.cover + '" alt="' + esc('Cover of ' + b.title) + '">' : '<div class="poster cover-ph">' + esc(b.title) + '</div>') +
+    '<div><div class="num">#' + esc(n) + '</div><h4>' + esc(b.title) + '</h4>' + (b.subtitle ? '<div class="tagline" style="margin-top:0">' + esc(b.subtitle) + '</div>' : '') +
+    '<div class="meta">' + esc(meta) + '</div>' + (b.description ? '<div class="overview">' + esc(b.description) + '</div>' : '') +
+    pillRow([b.finished ? ['<span class="pill date">Finished ' + fmtDate(b.finished) + '</span>'] : []]) +
+    pillRow([b.goodreads ? [scorePill('gr', '<i>Goodreads</i>', 'Goodreads average rating', fmtN(b.goodreads, 2) + ' ★')] : []]) + '</div></div></div>';
+}
+function books() {
+  const L = W.books.list, byId = new Map(L.map(b => [b.id, b])), pages = L.reduce((s, b) => s + b.pages, 0);
+  const rated = L.filter(b => b.rating), avg = rated.reduce((s, b) => s + b.rating, 0) / (rated.length || 1);
+  const paged = L.filter(b => b.pages), longest = paged.reduce((a, b) => b.pages > a.pages ? b : a, paged[0]), shortest = paged.reduce((a, b) => b.pages < a.pages ? b : a, paged[0]);
+  const dated = L.filter(b => b.published), oldest = dated.reduce((a, b) => b.published < a.published ? b : a, dated[0]), newest = dated.reduce((a, b) => b.published > a.published ? b : a, dated[0]);
+  const authors = {}; L.forEach(b => (authors[b.author] = authors[b.author] || []).push(b));
+  const [topAuthor, topBooks] = Object.entries(authors).sort((a, b) => b[1].length - a[1].length)[0] || [];
+  const perMonth = MONTHS.map((m, i) => { const bs = L.filter(b => parseDay(b.finished).getMonth() === i); return [m, bs.length, m + ': ' + (bs.length ? bs.map(b => b.title).join(', ') : 'none')]; });
+  const tops = W.books.top.map(t => [t, t.ids.map(id => byId.get(id)).filter(Boolean)]).filter(x => x[1].length);
+  const topIds = new Set(W.books.top.flatMap(t => t.ids));
+  const slides = [titleSlide(W.year + ' in books', 'My Top 3 <span class="grad">Books</span>', 'Swipe or use the arrows →', L.filter(b => !topIds.has(b.id) && b.cover).map(b => b.cover))]
+    .concat(tops.slice().reverse().map(([t, bs]) => bs.length > 1 ? seriesSlide(t, bs) : bookSlide(bs[0], t.rank)));
+  return sec('books', 5, 'Books', 'var(--book)', 'From my Goodreads shelf.') +
+    tiles([[fmtN(L.length), 'books read'], [fmtN(pages), 'pages'], [fmtN(avg, 1) + '<small>★</small>', 'average rating']], 'var(--book)') +
+    '<h3>Top 3</h3>' + deck('books', 'Top 3 books', slides) +
+    '<div class="grid2" style="margin-top:16px"><div class="card"><div class="card-title">Books finished per month</div>' + bars(perMonth, 'var(--book)', { label: 'Books finished per month', solid: true }) + '</div>' +
+    '<div class="callouts" style="align-content:start">' + (longest ? callout('Longest book', longest.title, fmtN(longest.pages) + ' pages') : '') + (shortest && shortest !== longest ? callout('Shortest book', shortest.title, fmtN(shortest.pages) + ' pages') : '') +
+    (topBooks && topBooks.length > 1 ? callout('Most-read author', topAuthor, plural(topBooks.length, 'book') + ' · ' + fmtN(topBooks.reduce((s, b) => s + b.pages, 0)) + ' pages') : '') +
+    callout('Oldest book', oldest.title, 'first published ' + oldest.published) + callout('Newest book', newest.title, 'first published ' + newest.published) + '</div></div>' +
+    '<h3>Everything I read</h3><div class="shelf">' + L.map(b => '<div>' + coverImg(b) + '<div class="b-t">' + esc(b.title) + '</div><div class="b-m">' + esc(b.author) + '</div><div class="b-m">' +
+      stars(b.rating) + ' · ' + fmtDate(b.finished) + (b.audiobook ? ' · 🎧' : '') + '</div></div>').join('') + '</div>' + END;
+}
+
+// ======================= fitness (running and lifting, from Strava) =======================
+function running() {
+  const S = W.strava, pick = ['miles run', 'runs', 'hours running', 'feet climbed', 'average pace', 'longest run', 'lifting sessions', 'active days'];
+  const card = r => '<div class="race">' + (r.img ? '<img class="race-img" src="' + r.img + '" alt="' + esc('Photo from ' + r.name) + '" loading="lazy">' : '<div class="race-img none" aria-hidden="true">🏅</div>') +
+    '<div class="race-body"><div class="c-lbl">' + fmtDate(r.date) + '</div><div class="c-val">' + esc(r.name) + '</div><div class="c-sub">' + fmtN(r.mi, 1) + ' mi · <b>' + fmtDur(r.time) + '</b></div></div></div>';
+  return sec('fitness', 6, 'Fitness', 'var(--run)', 'The headline numbers from my Strava Wrapped.') +
+    tiles(pick.map(l => findTile(S.tiles, l)).filter(Boolean).map(t => [t[0], t[1]]), 'var(--run)', 't4') +
+    '<h3>Races</h3><div class="races">' + S.races.map(card).join('') + '</div>' +
+    (S.export ? '<a class="more" href="' + S.export + '" target="_blank" rel="noopener">See the full Strava Wrapped →</a>' : '') + END;
+}
+
+// ======================= highlights =======================
+function highlights() {
+  return sec('highlights', 7, 'Other highlights', 'var(--hi)') + '<div class="grid2">' + W.highlights.map((h, i) => '<div class="hl-card">' +
+    (h.photo ? '<img src="' + h.photo + '" alt="' + esc(h.title) + '" loading="lazy" data-photo="' + i + '">' : '') + '<div class="hl-body"><h3>' + esc(h.title) + '</h3></div></div>').join('') + '</div>' + END;
+}
+
+// ======================= title details (like the Movie Wrapped popup) =======================
+const fmtMoney = v => '$' + (v >= 1e9 ? fmtN(v / 1e9, 2) + 'B' : v >= 1e6 ? fmtN(v / 1e6, 1) + 'M' : fmtN(v, 0));
+const dn = (type, code) => { try { return new Intl.DisplayNames(['en'], { type }).of(code); } catch { return code; } };
+const initials = n => n.split(/\s+/).map(w => w[0]).slice(0, 2).join('');
+function openTitle(id) {
+  const M = W.movies, it = [...M.top, ...M.honorable, M.worst, ...M.tv].find(x => x && x.id === id); if (!it) return;
+  const tv = it.kind === 'tv', dlg = $('#modal');
+  const meta = [it.year, it.runtime ? it.runtime + ' min' + (tv ? ' per episode' : '') : '', it.rated, (it.genres || '').split(',').map(g => g.trim()).join(', ')].filter(Boolean).map(esc).join(' · ');
+  const scores = [it.imdb && ['IMDb', it.imdb, it.votes ? fmtN(it.votes) + ' votes' : ''], it.letterboxd && ['Letterboxd', fmtN(it.letterboxd, 1) + ' / 5'], it.rt != null && ['🍅 Rotten Tomatoes', it.rt + '%'], it.meta != null && ['Metacritic', it.meta], it.yourRating && ['Me', it.yourRating + '/10']].filter(Boolean);
+  const dl = [[tv ? 'Created by' : 'Directed by', (it.people.length ? it.people : (it.directors || '').split(',').map(x => x.trim()).filter(Boolean)).join(', ')],
+    ['Language', it.lang ? dn('language', it.lang) : ''], ['Country', it.countries.map(c => dn('region', c)).join(', ')], ['Network', it.networks.join(', ')],
+    ['Box office', it.box ? fmtMoney(it.box.v) + ' ' + it.box.w : ''], ['Awards', it.awards], [tv ? 'Seasons watched' : 'Watched', tv ? seasonsText(it.seasons) : it.watched ? fmtDate(it.watched) + ', ' + W.year : '']].filter(r => r[1]);
+  gallery = null;
+  dlg.className = 'details';
+  dlg.innerHTML = '<div class="m-body"><button class="g-close" aria-label="Close">×</button><div class="m-head">' +
+    (it.poster ? '<img class="m-poster" src="' + it.poster + '" alt="">' : '<div class="m-poster"></div>') + '<div style="min-width:0"><h2 class="m-title">' + esc(it.fullTitle || it.title) + '</h2>' +
+    '<div class="m-meta">' + meta + '</div><div class="m-scores">' + scores.map(x => '<div class="score"><b>' + esc(x[1]) + '</b>' + esc(x[0]) + (x[2] ? ' · ' + esc(x[2]) : '') + '</div>').join('') + '</div>' +
+    (it.tagline ? '<p class="m-tag">“' + esc(it.tagline) + '”</p>' : '') + ((it.plot || it.overview) ? '<p class="m-plot">' + esc(it.plot || it.overview) + '</p>' : '') +
+    '<dl class="m-dl">' + dl.map(r => '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>').join('') + '</dl>' +
+    (/^tt\d+$/.test(id) ? '<p><a href="https://www.imdb.com/title/' + id + '/" target="_blank" rel="noopener">Open on IMDb ↗</a></p>' : '') + '</div></div>' +
+    (it.cast.length ? '<h3>Cast</h3><div class="cast-row">' + it.cast.map(c => '<div><div class="avatar">' + (c.p ? '<img src="' + c.p + '" alt="" loading="lazy">' : esc(initials(c.n))) + '</div><div>' + esc(c.n) + '</div><div class="ch">' + esc(c.c) + '</div></div>').join('') + '</div>' : '') + '</div>';
+  $('#tooltip').hidden = true;
+  if (!dlg.open) dlg.showModal();
+  dlg.querySelector('.m-body').scrollTop = 0;
+}
+
+// ======================= gallery modal =======================
+let gallery = null;
+function openGallery(title, sub, photos, start = 0) {
+  if (!photos.length) return;
+  gallery = { title, sub, photos, i: start };
+  const dlg = $('#modal');
+  dlg.className = '';
+  dlg.innerHTML = '<div class="g-body"><button class="g-close" aria-label="Close">×</button><div class="g-head"><h2>' + esc(title) + '</h2><span class="muted">' + esc(sub || '') + '</span></div>' +
+    '<div class="g-main"><img alt=""><button class="arrow prev" aria-label="Previous photo">‹</button><button class="arrow next" aria-label="Next photo">›</button></div>' +
+    '<div class="g-cap"></div><div class="g-thumbs">' + photos.map((p, i) => '<button data-g="' + i + '" aria-label="Photo ' + (i + 1) + '"><img src="' + p.src + '" alt=""></button>').join('') + '</div></div>';
+  if (photos.length < 2) dlg.querySelectorAll('.g-main .arrow, .g-thumbs').forEach(x => x.hidden = true);
+  showPhoto(start);
+  $('#tooltip').hidden = true;
+  if (!dlg.open) dlg.showModal();
+}
+function showPhoto(i) {
+  const g = gallery, n = g.photos.length; g.i = (i + n) % n;
+  const dlg = $('#modal'), p = g.photos[g.i];
+  dlg.querySelector('.g-main img').src = p.src;
+  dlg.querySelector('.g-cap').textContent = (p.cap ? p.cap + ' · ' : '') + (n > 1 ? (g.i + 1) + ' of ' + n : '');
+  dlg.querySelectorAll('.g-thumbs button').forEach((b, k) => b.setAttribute('aria-current', k === g.i));
+  const cur = dlg.querySelector('.g-thumbs [aria-current="true"]'); if (cur) { const row = cur.parentElement, r = cur.getBoundingClientRect(), n = row.getBoundingClientRect(); row.scrollBy({ left: r.left - n.left - (n.width - r.width) / 2 }); }
+}
+function openRegion(name, onlyTrip, start = 0) {
+  const trips = tripsIn(name).filter(t => !onlyTrip || t.place === onlyTrip);
+  const photos = trips.flatMap(t => t.photos.map(src => ({ src, cap: trips.length > 1 ? t.place : '' })));
+  openGallery(onlyTrip || name, onlyTrip ? (name === onlyTrip ? '' : name) : trips.map(t => t.place).filter(p => p !== name).join(' · '), photos, start);
+}
+
+// ======================= decks =======================
+function initDeck(el) {
+  const track = el.querySelector('.slides'), slides = [...track.children], dots = [...el.querySelectorAll('.dots button')];
+  const prev = el.querySelector('.prev'), next = el.querySelector('.next'), count = el.querySelector('.deck-count');
+  const idx = () => Math.round(track.scrollLeft / track.clientWidth);
+  const go = i => track.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, i)) * track.clientWidth, behavior: 'smooth' });
+  const update = () => { const i = idx(); dots.forEach((d, k) => d.setAttribute('aria-current', k === i)); prev.disabled = i === 0; next.disabled = i === slides.length - 1; count.textContent = (i + 1) + ' / ' + slides.length; };
+  prev.onclick = () => go(idx() - 1); next.onclick = () => go(idx() + 1);
+  dots.forEach((d, k) => d.onclick = () => go(k));
+  track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  el.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { go(idx() + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { go(idx() - 1); e.preventDefault(); } });
+  addEventListener('resize', () => { track.scrollLeft = idx() * track.clientWidth; update(); });
+  update();
+}
+
+// ======================= export =======================
+// A standalone HTML copy: the page's style and script, the data, and every image embedded (photos over 1600 px are
+// scaled down to keep the file a sensible size). Opened from disk, where fetch isn't allowed, images stay as links.
+const blobToDataUrl = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(b); });
+async function embedImage(src) {
+  const blob = await (await fetch(src)).blob();
+  if (/svg|gif/.test(blob.type)) return blobToDataUrl(blob);
+  const bmp = await createImageBitmap(blob), k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  if (k === 1 && blob.size < 400e3) return blobToDataUrl(blob);
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return blobToDataUrl(await new Promise(r => c.toBlob(r, 'image/jpeg', .85)));
+}
+async function exportPage(btn) {
+  const label0 = btn.textContent; btn.disabled = true;
+  try {
+    const isImg = s => typeof s === 'string' && !/^(data:|https?:)/.test(s) && /\.(jpe?g|png|webp|gif|svg)$/i.test(s);
+    const srcs = new Set(); JSON.stringify(W, (k, v) => { if (isImg(v)) srcs.add(v); return v; });
+    const map = new Map(); let done = 0;
+    await Promise.all([...srcs].map(async src => {
+      try { map.set(src, await embedImage(src)); } catch (e) { map.set(src, new URL(src, location.href).href); }
+      btn.textContent = 'Exporting ' + Math.round(++done / srcs.size * 100) + '%';
+    }));
+    const data = JSON.stringify(W, (k, v) => isImg(v) ? map.get(v) : v).replace(/</g, '\\u003c');
+    const endS = '<' + '/script>', title = W.year + ' Wrapped';
+    const html = '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + esc(title) + '</title>\n' +
+      '<style id="app-style">' + $('#app-style').textContent + '</style>\n</head>\n<body>\n<div id="app"></div>\n<div id="tooltip" role="tooltip" hidden></div>\n<dialog id="modal" aria-label="Photos"></dialog>\n' +
+      '<script>window.WRAPPED = ' + data + ';\nwindow.WRAPPED_EXPORT = ' + JSON.stringify({ at: new Date().toISOString() }) + ';' + endS + '\n' +
+      '<' + 'script id="app-script">' + $('#app-script').textContent + endS + '\n</body>\n</html>\n';
+    const url = URL.createObjectURL(new Blob([html], { type: 'text/html' })), link = document.createElement('a');
+    link.href = url; link.download = title + '.html'; document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  } finally { btn.textContent = label0; btn.disabled = false; }
+}
+
+// ======================= render & events =======================
+const NAV = [['travel', 'Travel'], ['music', 'Music'], ['movies', 'Movies & TV'], ['lists', 'Top lists'], ['books', 'Books'], ['fitness', 'Fitness'], ['highlights', 'Highlights']];
+function render() {
+  $('#app').innerHTML = '<div class="topbar"><div class="wrap"><a class="brand" href="#top">' + W.year + ' Wrapped</a><nav class="nav" aria-label="Sections">' +
+    NAV.map(([id, l]) => '<a href="#' + id + '">' + esc(l) + '</a>').join('') + '</nav>' +
+    (EXPORTED ? '' : '<button class="export-btn" data-export title="Save a standalone HTML copy of this page, photos included">Export</button>') + '</div></div><main id="top">' +
+    hero() + travel() + music() + movies() + lists() + books() + running() + highlights() + '</main>' +
+    '<footer><div class="wrap"><p>Music from Spotify Wrapped · movies and TV from IMDb lists (posters and details from TMDb) · books from Goodreads (covers from Open Library) · fitness from Strava.</p>' +
+    '<p>Map: US Census Bureau outlines via us-atlas; Natural Earth via world-atlas.</p></div></footer>';
+  document.querySelectorAll('[data-deck]').forEach(initDeck);
+}
+// Trip cards: the photo showing, stepping (wrapping around at the ends), and the counter.
+const tripIndex = card => { const s = card.querySelector('.t-strip'); return Math.round(s.scrollLeft / (s.clientWidth || 1)); };
+function stepTrip(card, d) {
+  const s = card.querySelector('.t-strip'), n = s.children.length, i = (tripIndex(card) + d + n) % n;
+  s.scrollTo({ left: i * s.clientWidth, behavior: 'smooth' });
+}
+function openTrip(card) { const [p, r] = card.dataset.trip.split('|'); openRegion(r, p, tripIndex(card)); }
+function bindEvents() {
+  document.addEventListener('scroll', e => {   // scroll events don't bubble, so this listens in the capture phase
+    const s = e.target.classList && e.target.classList.contains('t-strip') && e.target; if (!s) return;
+    const c = s.parentElement.querySelector('.t-count'); if (s.children.length > 1) c.textContent = (tripIndex(s.parentElement) + 1) + ' / ' + s.children.length;
+  }, { capture: true, passive: true });
+  document.addEventListener('keydown', e => {
+    const card = e.target.closest && e.target.closest('.trip'); if (!card || e.target.closest('[data-tstep]')) return;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTrip(card); }
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); stepTrip(card, e.key === 'ArrowRight' ? 1 : -1); }
+  });
+  const tip = $('#tooltip'), hover = matchMedia('(hover: hover)');
+  const place = (x, y) => {
+    const r = tip.getBoundingClientRect(); let L = x + 16, T = y + 16;
+    if (L + r.width > innerWidth - 8) L = x - r.width - 16;
+    if (T + r.height > innerHeight - 8) T = Math.max(8, y - r.height - 16);
+    tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px';
+  };
+  let lastRegion = null;
+  document.addEventListener('mousemove', e => {
+    const t = e.target.closest ? e.target : null;
+    const reg = t && t.closest('[data-region]');
+    if (reg) {
+      const name = reg.getAttribute('data-region');
+      if (name !== lastRegion) { tip.className = 'rich'; tip.innerHTML = regionTip(name); lastRegion = name; }
+      tip.hidden = false; place(e.clientX, e.clientY); return;
+    }
+    lastRegion = null;
+    const d = t && t.closest('[data-tip]');
+    if (d) { tip.className = ''; tip.textContent = d.getAttribute('data-tip'); tip.hidden = false; place(e.clientX, e.clientY); } else tip.hidden = true;
+  });
+  document.addEventListener('scroll', () => { tip.hidden = true; lastRegion = null; }, { passive: true });
+  // Hovering a trip card lights up its state on the map.
+  document.addEventListener('mouseover', e => {
+    const c = e.target.closest && e.target.closest('[data-hl]');
+    document.querySelectorAll('svg.usmap .hl').forEach(p => p.classList.remove('hl'));
+    if (c) { const p = document.querySelector('svg.usmap [data-region="' + CSS.escape(c.getAttribute('data-hl')) + '"]'); if (p) p.classList.add('hl'); }
+  });
+  document.addEventListener('click', e => {
+    const t = e.target, dlg = $('#modal');
+    if (dlg.open) {
+      if (t === dlg || t.closest('.g-close')) { dlg.close(); return; }
+      if (!gallery) return;
+      if (t.closest('.g-main .prev')) return showPhoto(gallery.i - 1);
+      if (t.closest('.g-main .next')) return showPhoto(gallery.i + 1);
+      const th = t.closest('[data-g]'); if (th) return showPhoto(+th.dataset.g);
+      return;
+    }
+    const reg = t.closest('[data-region]');
+    if (reg) {
+      const name = reg.getAttribute('data-region');
+      if (tripsIn(name).some(x => x.photos.length)) openRegion(name);
+      else if (!hover.matches) { tip.className = 'rich'; tip.innerHTML = regionTip(name); tip.hidden = false; place(e.clientX, e.clientY); }
+      return;
+    }
+    const st = t.closest('[data-tstep]');
+    if (st) return stepTrip(st.closest('.trip'), +st.dataset.tstep);
+    const tr = t.closest('[data-trip]');
+    if (tr) return openTrip(tr);
+    const ex = t.closest('[data-export]');
+    if (ex) return exportPage(ex).catch(err => alert('Export failed: ' + err.message));
+    const hp = t.closest('[data-home]');
+    if (hp) { const h = W.travel.trips.find(x => x.home); return openRegion(h.region, h.place, +hp.dataset.home); }
+    const ti = t.closest('[data-title]'); if (ti) return openTitle(ti.dataset.title);
+    const sh = t.closest('[data-shot]'); if (sh) return openGallery('Spotify Wrapped', '', W.music.screens.map(x => ({ src: x.src, cap: x.label })), +sh.dataset.shot);
+    const ph = t.closest('[data-photo]');
+    if (ph) { const h = W.highlights[+ph.dataset.photo]; return openGallery(h.title, '', [{ src: h.photo }]); }
+  });
+  document.addEventListener('keydown', e => {
+    if (!$('#modal').open || !gallery) return;
+    if (e.key === 'ArrowRight') showPhoto(gallery.i + 1); else if (e.key === 'ArrowLeft') showPhoto(gallery.i - 1);
+  });
+  // Highlight the section in view in the top bar. (scrollIntoView here would also scroll the page and fight the reader's scrolling.)
+  const showNavLink = a => { const nav = a.parentElement, r = a.getBoundingClientRect(), n = nav.getBoundingClientRect();
+    if (r.left < n.left || r.right > n.right) nav.scrollBy({ left: r.left - n.left - (n.width - r.width) / 2, behavior: 'smooth' }); };
+  const links = new Map([...document.querySelectorAll('.nav a')].map(a => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { links.forEach(a => a.classList.remove('on')); const a = links.get(en.target.id); if (a) { a.classList.add('on'); showNavLink(a); } } }),
+    { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section.sec').forEach(s => io.observe(s));
+}
+render();
+bindEvents();
+</script>
+</body>
+</html>

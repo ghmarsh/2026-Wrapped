@@ -1,0 +1,130 @@
+{
+ "tiles": [
+  [
+   "131",
+   "movies watched"
+  ],
+  [
+   "129",
+   "unique films"
+  ],
+  [
+   "264",
+   "hours of movies"
+  ],
+  [
+   "11",
+   "days of nonstop movies"
+  ],
+  [
+   "2.6",
+   "movies per week"
+  ],
+  [
+   "2",
+   "movies rewatched"
+  ],
+  [
+   "14",
+   "TV shows"
+  ],
+  [
+   "19",
+   "seasons watched"
+  ],
+  [
+   "~177",
+   "episodes (est.)"
+  ],
+  [
+   "~166",
+   "hours of TV (est.)"
+  ],
+  [
+   "~430",
+   "total hours of screen time"
+  ]
+ ],
+ "tables": [
+  [
+   [
+    "January",
+    "14"
+   ],
+   [
+    "February",
+    "7"
+   ],
+   [
+    "March",
+    "8"
+   ],
+   [
+    "April",
+    "12"
+   ],
+   [
+    "May",
+    "11"
+   ],
+   [
+    "June",
+    "12"
+   ],
+   [
+    "July",
+    "10"
+   ],
+   [
+    "August",
+    "15"
+   ],
+   [
+    "September",
+    "9"
+   ],
+   [
+    "October",
+    "14"
+   ],
+   [
+    "November",
+    "14"
+   ],
+   [
+    "December",
+    "5"
+   ]
+  ],
+  [
+   [
+    "Monday",
+    "21"
+   ],
+   [
+    "Tuesday",
+    "23"
+   ],
+   [
+    "Wednesday",
+    "30"
+   ],
+   [
+    "Thursday",
+    "18"
+   ],
+   [
+    "Friday",
+    "8"
+   ],
+   [
+    "Saturday",
+    "14"
+   ],
+   [
+    "Sunday",
+    "17"
+   ]
+  ]
+ ]
+}
