@@ -1,19 +1,19 @@
 {
  "tiles": [
   [
-   "131",
+   "135",
    "movies watched"
   ],
   [
-   "129",
+   "132",
    "unique films"
   ],
   [
-   "264",
+   "273",
    "hours of movies"
   ],
   [
-   "11",
+   "11.4",
    "days of nonstop movies"
   ],
   [
@@ -21,7 +21,7 @@
    "movies per week"
   ],
   [
-   "2",
+   "3",
    "movies rewatched"
   ],
   [
@@ -41,7 +41,7 @@
    "hours of TV (est.)"
   ],
   [
-   "~430",
+   "~439",
    "total hours of screen time"
   ]
  ],
@@ -93,7 +93,7 @@
    ],
    [
     "December",
-    "5"
+    "9"
    ]
   ],
   [
@@ -103,7 +103,7 @@
    ],
    [
     "Tuesday",
-    "23"
+    "26"
    ],
    [
     "Wednesday",
@@ -123,7 +123,7 @@
    ],
    [
     "Sunday",
-    "17"
+    "18"
    ]
   ]
  ]
