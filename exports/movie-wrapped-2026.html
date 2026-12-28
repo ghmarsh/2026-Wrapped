@@ -532,7 +532,9 @@ function rebuildModel() {
     }
   } }
   addLetterboxd(lbFiles, movies, watches);
-  watches.sort((x, y) => x.date - y.date);
+  // Same day: a rewatch goes after first watches. It's logged by editing an older entry, which is
+  // almost always done after the day's new entries (IMDb dates don't have times).
+  watches.sort((x, y) => (x.date - y.date) || ((x.n > 1) - (y.n > 1)));
   const years = new Set(watches.map(w => w.date.getFullYear()));
   shows.forEach(s => years.add(s.yearKey));
   model = { movies, shows, watches, years: [...years].sort((a, b) => a - b) };
