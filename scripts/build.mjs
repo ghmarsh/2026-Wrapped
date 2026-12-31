@@ -233,11 +233,34 @@ writeFileSync(infoFile, JSON.stringify(bookInfo, null, 1));
 const swDir = join(parent, 'Strava Wrapped');
 globalThis.window = {}; (0, eval)(readFileSync(join(swDir, 'data', 'strava-data.js'), 'utf8'));
 const SD = globalThis.window.STRAVA_DATA;
+// Google encoded polyline -> [lat, lng] points.
+function decodePoly(s) {
+  const pts = []; let i = 0, lat = 0, lng = 0;
+  while (i < s.length) {
+    for (const k of [0, 1]) {
+      let b, shift = 0, res = 0;
+      do { b = s.charCodeAt(i++) - 63; res |= (b & 31) << shift; shift += 5; } while (b >= 32);
+      const d = res & 1 ? ~(res >> 1) : res >> 1;
+      if (k) lng += d; else lat += d;
+    }
+    pts.push([lat / 1e5, lng / 1e5]);
+  }
+  return pts;
+}
+// The race route as an SVG path in a 100-unit box (equirectangular, so it keeps its shape).
+function routePath(poly) {
+  if (!poly) return null;
+  const pts = decodePoly(poly); if (pts.length < 2) return null;
+  const k = Math.cos(pts[0][0] * Math.PI / 180), xs = pts.map(p => p[1] * k), ys = pts.map(p => -p[0]);
+  const x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0, sc = 100 / Math.max(w, h);
+  return { w: +(w * sc).toFixed(1), h: +(h * sc).toFixed(1), d: 'M' + xs.map((x, j) => ((x - x0) * sc).toFixed(1) + ' ' + ((ys[j] - y0) * sc).toFixed(1)).join('L') };
+}
 const races = [];
 for (const a of SD.activities.filter(a => a.race && a.d.startsWith(YEAR)).sort((x, y) => x.d.localeCompare(y.d))) {
   let img = null;
   if (a.img) { const to = join(root, 'images', 'races', a.id + '.jpg'); mkdirSync(dirname(to), { recursive: true }); copyFileSync(join(swDir, a.img), to); img = url(to); }
-  races.push({ id: a.id, name: a.n, date: a.d.slice(0, 10), mi: a.dist / 1609.344, time: a.et, place: SD.places && SD.places[a.pl] || '', img });
+  races.push({ id: a.id, name: a.n, date: a.d.slice(0, 10), start: a.d, mi: a.dist / 1609.344, time: a.et, moving: a.mt, place: SD.places && SD.places[a.pl] || '', img,
+    elev: a.el || 0, hr: a.hr || null, hrMax: a.hrx || null, cal: a.cal || null, splits: a.sp || [], best: a.best || [], route: routePath(a.poly) });
 }
 const strava = { tiles: readJson(join(root, 'data', 'strava-stats.json'), { tiles: [] }).tiles, races,
   export: existsSync(join(root, 'exports', 'strava-wrapped-' + YEAR + '.html')) ? 'exports/strava-wrapped-' + YEAR + '.html' : null };

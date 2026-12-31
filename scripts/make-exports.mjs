@@ -25,7 +25,7 @@ async function waitForDownload() {
   }
   throw new Error('the export did not download');
 }
-const tilesJs = `JSON.stringify([...document.querySelector('.tiles').querySelectorAll('.tile')].map(t => [t.querySelector('.v').innerHTML, t.querySelector('.l').textContent]))`;
+const tilesJs = `JSON.stringify([...document.querySelector('.tiles').querySelectorAll('.tile')].map(t => [t.querySelector('.v').innerHTML, t.querySelector('.l').textContent, t.querySelector('.dl') ? t.querySelector('.dl').textContent : '']))`;
 
 const b = await browser({ downloads: dl });
 try {

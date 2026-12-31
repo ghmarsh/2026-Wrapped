@@ -2,43 +2,53 @@
  "tiles": [
   [
    "1,673",
-   "miles run"
+   "miles run",
+   ""
   ],
   [
    "237",
-   "runs"
+   "runs",
+   ""
   ],
   [
    "239",
-   "hours running"
+   "hours running",
+   ""
   ],
   [
    "105,258",
-   "feet climbed"
+   "feet climbed",
+   "Click for the breakdown"
   ],
   [
    "8:35<small>/mi</small>",
-   "average pace"
+   "average pace",
+   ""
   ],
   [
    "32.3<small>mi</small>",
-   "longest run"
+   "longest run",
+   ""
   ],
   [
    "183",
-   "lifting sessions"
+   "lifting sessions",
+   ""
   ],
   [
    "446",
-   "activities"
+   "activities",
+   ""
   ],
   [
    "423",
-   "hours active"
+   "hours active",
+   ""
   ],
   [
    "331",
-   "active days"
+   "active days",
+   "91% of days"
   ]
  ]
 }

@@ -2,47 +2,58 @@
  "tiles": [
   [
    "136",
-   "movies watched"
+   "movies watched",
+   ""
   ],
   [
    "133",
-   "unique films"
+   "unique films",
+   ""
   ],
   [
    "274",
-   "hours of movies"
+   "hours of movies",
+   ""
   ],
   [
    "11.4",
-   "days of nonstop movies"
+   "days of nonstop movies",
+   ""
   ],
   [
    "2.6",
-   "movies per week"
+   "movies per week",
+   ""
   ],
   [
    "3",
-   "movies rewatched"
+   "movies rewatched",
+   ""
   ],
   [
    "14",
-   "TV shows"
+   "TV shows",
+   ""
   ],
   [
    "19",
-   "seasons watched"
+   "seasons watched",
+   ""
   ],
   [
    "~177",
-   "episodes (est.)"
+   "episodes (est.)",
+   ""
   ],
   [
    "~166",
-   "hours of TV (est.)"
+   "hours of TV (est.)",
+   ""
   ],
   [
    "~440",
-   "total hours of screen time"
+   "total hours of screen time",
+   ""
   ]
  ],
  "tables": [

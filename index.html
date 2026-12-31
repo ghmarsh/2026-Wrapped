@@ -60,6 +60,7 @@ a.tile:hover { background: var(--surface-2); }
 .tile .v { font-size: 34px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
 .tile .v small { font-size: .5em; font-weight: 700; color: var(--text-2); margin-left: 3px; letter-spacing: 0; }
 .tile .l { font-size: 13px; color: var(--text-2); margin-top: 4px; }
+.tile .dl { font-size: 12px; color: var(--text-2); margin-top: 6px; }
 @media (min-width: 761px) { .tiles.t4 { grid-template-columns: repeat(4, 1fr); } }
 .tile .bar { height: 3px; border-radius: 2px; width: 28px; margin-bottom: 10px; }
 
@@ -251,7 +252,10 @@ ol.rank li:first-child .r-main { font-size: 19px; }
 
 /* ---------- running ---------- */
 .races { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
-.race { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.race { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
+  padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; transition: background .15s, transform .15s; }
+.race:hover { background: var(--surface-2); transform: translateY(-2px); }
+.race:focus-visible { outline: 2px solid var(--run); outline-offset: 2px; }
 .race-img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-bottom: 3px solid var(--run); background: var(--surface-2); }
 .race-img.none { display: flex; align-items: center; justify-content: center; font-size: 44px; background: linear-gradient(135deg, #3a1606, #fc5200 140%); }
 .race-body { padding: 12px 16px 14px; }
@@ -259,6 +263,20 @@ ol.rank li:first-child .r-main { font-size: 19px; }
 .race .c-val { font-size: 19px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; margin: 2px 0; }
 .race .c-sub { font-size: 13px; color: var(--text-2); }
 .race .c-sub b { color: var(--text); }
+.r-head { display: grid; grid-template-columns: 220px 1fr; gap: 22px; align-items: start; }
+.r-head .r-photo { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; background: var(--surface-3); }
+.r-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.r-stats div { background: var(--surface-3); border-radius: 8px; padding: 8px 10px; font-size: 12px; color: var(--text-2); }
+.r-stats b { display: block; font-size: 18px; color: var(--text); }
+.r-route { width: 100%; max-height: 220px; display: block; background: #0b0b0b; border-radius: 10px; padding: 12px; }
+.r-route path { fill: none; stroke: var(--run); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.r-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.r-table th { text-align: right; color: var(--text-2); font-weight: 600; padding: 4px 8px; border-bottom: 1px solid var(--border); }
+.r-table td { text-align: right; padding: 4px 8px; border-bottom: 1px solid #222; }
+.r-table th:first-child, .r-table td:first-child, .r-table td.l { text-align: left; }
+.r-bar { display: block; height: 8px; border-radius: 4px; background: var(--run); }
+.r-pr { color: var(--run); font-weight: 700; }
+.r-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 
 /* ---------- highlights ---------- */
 .hl-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
@@ -348,6 +366,8 @@ dialog#modal.details { width: min(860px, 96vw); }
   .races { grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .race-body { padding: 8px 10px 10px; }
   .race .c-val { font-size: 15px; }
+  .r-head { grid-template-columns: 1fr; } .r-head .r-photo { width: 60%; margin: 0 auto; display: block; }
+  .r-cols { grid-template-columns: 1fr; gap: 0; }
   .g-body { padding: 12px; }
   .g-thumbs img { width: 52px; height: 52px; }
 }
@@ -376,9 +396,9 @@ const findTile = (tiles, label) => tiles.find(t => t[1] === label);
 const sec = (id, n, title, color, sub) => '<section class="sec" id="' + id + '"><div class="wrap"><div class="sec-head"><span class="sec-num">' + String(n).padStart(2, '0') +
   '</span><h2><span class="dot" style="background:' + color + '"></span>' + esc(title) + '</h2></div>' + (sub ? '<p class="sec-sub">' + sub + '</p>' : '');
 const END = '</div></section>';
-const tiles = (list, color, cls) => '<div class="tiles' + (cls ? ' ' + cls : '') + '">' + list.filter(Boolean).map(([v, l, href]) =>
+const tiles = (list, color, cls) => '<div class="tiles' + (cls ? ' ' + cls : '') + '">' + list.filter(Boolean).map(([v, l, href, sub]) =>
   (href ? '<a class="tile" href="' + href + '">' : '<div class="tile">') + (color ? '<div class="bar" style="background:' + color + '"></div>' : '') +
-  '<div class="v">' + v + '</div><div class="l">' + esc(l) + '</div>' + (href ? '</a>' : '</div>')).join('') + '</div>';
+  '<div class="v">' + v + '</div><div class="l">' + esc(l) + '</div>' + (sub ? '<div class="dl">' + esc(sub) + '</div>' : '') + (href ? '</a>' : '</div>')).join('') + '</div>';
 const callout = (lbl, val, sub) => '<div class="callout"><div class="c-lbl">' + esc(lbl) + '</div><div class="c-val">' + esc(val) + '</div>' + (sub ? '<div class="c-sub">' + esc(sub) + '</div>' : '') + '</div>';
 
 // Vertical bar chart: data = [[label, value, tip], ...].
@@ -579,10 +599,11 @@ function books() {
 // ======================= fitness (running and lifting, from Strava) =======================
 function running() {
   const S = W.strava, pick = ['miles run', 'runs', 'hours running', 'feet climbed', 'average pace', 'longest run', 'lifting sessions', 'active days'];
-  const card = r => '<div class="race">' + (r.img ? '<img class="race-img" src="' + r.img + '" alt="' + esc('Photo from ' + r.name) + '" loading="lazy">' : '<div class="race-img none" aria-hidden="true">🏅</div>') +
-    '<div class="race-body"><div class="c-lbl">' + fmtDate(r.date) + '</div><div class="c-val">' + esc(r.name) + '</div><div class="c-sub">' + fmtN(r.mi, 1) + ' mi · <b>' + fmtDur(r.time) + '</b></div></div></div>';
+  const card = r => '<button class="race" data-race="' + esc(r.id) + '" aria-label="' + esc(r.name + ' details') + '">' + (r.img ? '<img class="race-img" src="' + r.img + '" alt="' + esc('Photo from ' + r.name) + '" loading="lazy">' : '<div class="race-img none" aria-hidden="true">🏅</div>') +
+    '<div class="race-body"><div class="c-lbl">' + fmtDate(r.date) + '</div><div class="c-val">' + esc(r.name) + '</div><div class="c-sub">' + fmtN(r.mi, 1) + ' mi · <b>' + fmtDur(r.time) + '</b> · ' + fmtDur(r.time / r.mi) + ' /mi' +
+    (r.place ? '<br>' + esc(r.place) : '') + '</div></div></button>';
   return sec('fitness', 6, 'Fitness', 'var(--run)', 'The headline numbers from my Strava Wrapped.') +
-    tiles(pick.map(l => findTile(S.tiles, l)).filter(Boolean).map(t => [t[0], t[1]]), 'var(--run)', 't4') +
+    tiles(pick.map(l => findTile(S.tiles, l)).filter(Boolean).map(t => [t[0], t[1], null, /^click/i.test(t[2] || '') ? '' : t[2]]), 'var(--run)', 't4') +
     '<h3>Races</h3><div class="races">' + S.races.map(card).join('') + '</div>' +
     (S.export ? '<a class="more" href="' + S.export + '"' + pageAttr('strava') + ' target="_blank" rel="noopener">See the full Strava Wrapped →</a>' : '') + END;
 }
@@ -614,6 +635,36 @@ function openTitle(id) {
     '<dl class="m-dl">' + dl.map(r => '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>').join('') + '</dl>' +
     (/^tt\d+$/.test(id) ? '<p><a href="https://www.imdb.com/title/' + id + '/" target="_blank" rel="noopener">Open on IMDb ↗</a></p>' : '') + '</div></div>' +
     (it.cast.length ? '<h3>Cast</h3><div class="cast-row">' + it.cast.map(c => '<div><div class="avatar">' + (c.p ? '<img src="' + c.p + '" alt="" loading="lazy">' : esc(initials(c.n))) + '</div><div>' + esc(c.n) + '</div><div class="ch">' + esc(c.c) + '</div></div>').join('') + '</div>' : '') + '</div>';
+  $('#tooltip').hidden = true;
+  if (!dlg.open) dlg.showModal();
+  dlg.querySelector('.m-body').scrollTop = 0;
+}
+
+// Race details, like the activity view in Strava Wrapped: photo, numbers, route, splits and best efforts.
+const BEST_ORDER = ['400m', '1/2 mile', '1K', '1 mile', '2 mile', '5K', '10K', '15K', '10 mile', '20K', 'Half-Marathon', '30K', 'Marathon', '50K'];
+function openRace(id) {
+  const r = W.strava.races.find(x => x.id === id); if (!r) return;
+  const dlg = $('#modal'), FT = 3.28084, MI = 1609.344;
+  const day = parseDay(r.date), when = day ? day.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) : '';
+  const stats = [['Distance', fmtN(r.mi, 2) + ' mi'], ['Time', fmtDur(r.time)], ['Pace', fmtDur(r.time / r.mi) + ' /mi'],
+    r.moving && Math.abs(r.moving - r.time) > 30 && ['Moving time', fmtDur(r.moving)], ['Elevation gain', fmtN(r.elev * FT, 0) + ' ft'],
+    r.hr && ['Avg heart rate', fmtN(r.hr, 0) + ' bpm'], r.hrMax && ['Max heart rate', fmtN(r.hrMax, 0) + ' bpm'], r.cal && ['Calories', fmtN(r.cal, 0)]].filter(Boolean);
+  const sp = r.splits || [], paces = sp.map(x => x[0] > 50 ? x[1] / (x[0] / MI) : null), ok = paces.filter(Boolean), lo = Math.min(...ok), hi = Math.max(...ok);
+  const splits = sp.length > 1 ? '<h3>Splits</h3><table class="r-table"><thead><tr><th>Mile</th><th>Pace</th><th></th><th>Elev ft</th><th>HR</th></tr></thead><tbody>' +
+    sp.map((x, i) => '<tr><td>' + (x[0] < MI - 20 ? fmtN(i + x[0] / MI, 1) : i + 1) + '</td><td>' + (paces[i] ? fmtDur(paces[i]) : '–') + '</td><td class="l" style="width:38%"><span class="r-bar" style="width:' +
+      (paces[i] ? 20 + 80 * (hi === lo ? 1 : (hi - paces[i]) / (hi - lo)) : 0).toFixed(0) + '%"></span></td><td>' + (x[2] != null ? (x[2] > 0 ? '+' : '') + fmtN(x[2] * FT, 0) : '–') + '</td><td>' + (x[3] || '–') + '</td></tr>').join('') +
+    '</tbody></table>' : '';
+  const best = (r.best || []).length ? '<h3>Best efforts</h3><table class="r-table"><tbody>' + r.best.slice().sort((p, q) => BEST_ORDER.indexOf(p[0]) - BEST_ORDER.indexOf(q[0])).map(b =>
+    '<tr><td>' + esc(b[0].replace('-', ' ')) + '</td><td>' + fmtDur(b[1]) + '</td><td>' + (b[2] === 1 ? '<span class="r-pr">PR</span>' : b[2] === 2 ? '2nd best' : b[2] === 3 ? '3rd best' : '') + '</td></tr>').join('') + '</tbody></table>' : '';
+  const route = r.route ? '<h3>Route</h3><svg class="r-route" viewBox="-2 -2 ' + (r.route.w + 4) + ' ' + (r.route.h + 4) + '" role="img" aria-label="' + esc('Route of ' + r.name) + '"><path d="' + r.route.d + '"/></svg>' : '';
+  gallery = null;
+  dlg.className = 'details';
+  dlg.innerHTML = '<div class="m-body"><button class="g-close" aria-label="Close">×</button><div class="r-head">' +
+    (r.img ? '<img class="r-photo" src="' + r.img + '" alt="' + esc('Photo from ' + r.name) + '">' : '<div class="r-photo race-img none" aria-hidden="true">🏅</div>') +
+    '<div style="min-width:0"><h2 class="m-title">' + esc(r.name) + ' 🏅</h2><div class="m-meta">' + esc([when, r.place].filter(Boolean).join(' · ')) + '</div>' +
+    '<div class="r-stats">' + stats.map(x => '<div><b>' + x[1] + '</b>' + esc(x[0]) + '</div>').join('') + '</div>' + route + '</div></div>' +
+    '<div class="r-cols"><div>' + splits + '</div><div>' + best + '</div></div>' +
+    '<p style="margin:18px 0 0"><a href="https://www.strava.com/activities/' + esc(r.id) + '" target="_blank" rel="noopener">View on Strava ↗</a></p></div>';
   $('#tooltip').hidden = true;
   if (!dlg.open) dlg.showModal();
   dlg.querySelector('.m-body').scrollTop = 0;
@@ -788,6 +839,8 @@ function bindEvents() {
     if (st) return stepTrip(st.closest('.trip'), +st.dataset.tstep);
     const tr = t.closest('[data-trip]');
     if (tr) return openTrip(tr);
+    const rc = t.closest('[data-race]');
+    if (rc) return openRace(rc.dataset.race);
     const ex = t.closest('[data-export]');
     if (ex) return exportPage(ex).catch(err => alert('Export failed: ' + err.message));
     const hp = t.closest('[data-home]');
