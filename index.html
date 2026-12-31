@@ -479,7 +479,7 @@ function movies() {
     tiles(pick.map(l => t(l) && [t(l)[0], l.replace(' (est.)', '')]), 'var(--movie)', 't4') +
     '<div class="grid2" style="margin-top:16px"><div class="card"><div class="card-title">Movies per month</div>' + bars(M.byMonth.map(([m, v]) => [m.slice(0, 3), v, m + ': ' + plural(v, 'movie')]), 'var(--movie)', { label: 'Movies per month', values: true, solid: true }) + '</div>' +
     '<div class="card"><div class="card-title">Movies by day of the week</div>' + bars(M.byDay.map(([d, v]) => [long[d] || d, v, d + ': ' + plural(v, 'movie')]), 'var(--tv)', { label: 'Movies by day of the week', values: true, solid: true }) + '</div></div>' +
-    (M.export ? '<a class="more" href="' + M.export + '" target="_blank" rel="noopener">See the full Movie Wrapped →</a>' : '') + END;
+    (M.export ? '<a class="more" href="' + M.export + '"' + pageAttr('movies') + ' target="_blank" rel="noopener">See the full Movie Wrapped →</a>' : '') + END;
 }
 
 // ======================= top lists =======================
@@ -584,7 +584,7 @@ function running() {
   return sec('fitness', 6, 'Fitness', 'var(--run)', 'The headline numbers from my Strava Wrapped.') +
     tiles(pick.map(l => findTile(S.tiles, l)).filter(Boolean).map(t => [t[0], t[1]]), 'var(--run)', 't4') +
     '<h3>Races</h3><div class="races">' + S.races.map(card).join('') + '</div>' +
-    (S.export ? '<a class="more" href="' + S.export + '" target="_blank" rel="noopener">See the full Strava Wrapped →</a>' : '') + END;
+    (S.export ? '<a class="more" href="' + S.export + '"' + pageAttr('strava') + ' target="_blank" rel="noopener">See the full Strava Wrapped →</a>' : '') + END;
 }
 
 // ======================= highlights =======================
@@ -676,6 +676,12 @@ async function embedImage(src) {
   c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
   return blobToDataUrl(await new Promise(r => c.toBlob(r, 'image/jpeg', .85)));
 }
+// The Movie and Strava Wrapped pages ride along inside the export (WRAPPED_PAGES) and open from a blob URL.
+const PAGES = window.WRAPPED_PAGES || {};
+const pageAttr = key => PAGES[key] ? ' data-page="' + key + '"' : '';
+function openPage(key) {
+  window.open(URL.createObjectURL(new Blob([PAGES[key]], { type: 'text/html' })), '_blank');
+}
 async function exportPage(btn) {
   const label0 = btn.textContent; btn.disabled = true;
   try {
@@ -686,11 +692,17 @@ async function exportPage(btn) {
       try { map.set(src, await embedImage(src)); } catch (e) { map.set(src, new URL(src, location.href).href); }
       btn.textContent = 'Exporting ' + Math.round(++done / srcs.size * 100) + '%';
     }));
-    const data = JSON.stringify(W, (k, v) => isImg(v) ? map.get(v) : v).replace(/</g, '\\u003c');
+    const pages = {}, data0 = structuredClone(W);
+    await Promise.all([['movies', W.movies], ['strava', W.strava]].map(async ([key, sec]) => {
+      if (!sec || !sec.export) return;
+      try { const r = await fetch(sec.export); if (!r.ok) throw Error(r.status); pages[key] = await r.text(); }
+      catch (e) { data0[key].export = new URL(sec.export, location.href).href; }
+    }));
+    const data = JSON.stringify(data0, (k, v) => isImg(v) ? map.get(v) : v).replace(/</g, '\\u003c');
     const endS = '<' + '/script>', title = W.year + ' Wrapped';
     const html = '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + esc(title) + '</title>\n' +
       '<style id="app-style">' + $('#app-style').textContent + '</style>\n</head>\n<body>\n<div id="app"></div>\n<div id="tooltip" role="tooltip" hidden></div>\n<dialog id="modal" aria-label="Photos"></dialog>\n' +
-      '<script>window.WRAPPED = ' + data + ';\nwindow.WRAPPED_EXPORT = ' + JSON.stringify({ at: new Date().toISOString() }) + ';' + endS + '\n' +
+      '<script>window.WRAPPED = ' + data + ';\nwindow.WRAPPED_PAGES = ' + JSON.stringify(pages).replace(/</g, '\\u003c') + ';\nwindow.WRAPPED_EXPORT = ' + JSON.stringify({ at: new Date().toISOString() }) + ';' + endS + '\n' +
       '<' + 'script id="app-script">' + $('#app-script').textContent + endS + '\n</body>\n</html>\n';
     const url = URL.createObjectURL(new Blob([html], { type: 'text/html' })), link = document.createElement('a');
     link.href = url; link.download = title + '.html'; document.body.appendChild(link); link.click(); link.remove();
@@ -763,6 +775,8 @@ function bindEvents() {
       const th = t.closest('[data-g]'); if (th) return showPhoto(+th.dataset.g);
       return;
     }
+    const pg = t.closest('[data-page]');
+    if (pg) { e.preventDefault(); openPage(pg.dataset.page); return; }
     const reg = t.closest('[data-region]');
     if (reg) {
       const name = reg.getAttribute('data-region');
